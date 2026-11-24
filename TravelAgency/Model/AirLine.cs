@@ -1,19 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
 
-namespace TravelAgency.Model
+namespace TravelAgency.Model;
+
+public class AirLine
 {
-    public class AirLine
-    {
-        public string? Name { get; set; }
-        public int? IataCode  { get; set; }
-        public string? Phone { get; set; }
-        [ForeignKey(nameof(Person))]
-        public Person? person { get; set; }
-        public Person? Manager { get; set; }
-        public Person? SalePerson { get; set; }
-        public ICollection<SalePerson> SalePersons { get; set; } = new List<SalePerson>();
-    }
+    [Key] public Guid Id { get; set; }
+    public string? Name { get; set; }
+    public bool? IsDom { get; set; } = true;
+    public int? IataCode { get; set; }
+    public string? Tel { get; set; }
+
+
+    #region Relations
+
+    public Guid? ManagerId { get; set; }
+    [ForeignKey(nameof(ManagerId))] public Person? Manager { get; set; }
+
+    [InverseProperty(nameof(SalesMan.AirLine))]
+    public virtual List<SalesMan> SalePersons { get; set; } = [];
+
+    #endregion
 }

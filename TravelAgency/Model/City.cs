@@ -1,13 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-namespace TravelAgency.Model
+namespace TravelAgency.Model;
+
+public class City
 {
-    public class City
-    {
-        public string? Name { get; set; }
-        public string? AbbrCode { get; set; }
-        public ICollection<Agency> Agencys = new List<Agency>();
-    }
+    [Key] public Guid Id { get; set; }
+    public string? Name { get; set; }
+    public string? AbbrCode { get; set; }
+
+
+    #region Relations
+
+    [InverseProperty(nameof(Agency.City))]
+    public virtual List<Agency> Agencies { get; set; } = [];
+
+    #endregion
 }
