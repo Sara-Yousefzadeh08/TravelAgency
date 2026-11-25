@@ -18,6 +18,6 @@ namespace TravelAgency.Data
         public DbSet<Agency> Agencies { get; set; }
         public DbSet<AirLine> AirLines { get; set; }
         public DbSet<City> Cities { get; set; }
-        public DbSet<SalesMan> SalePersons => Set<SalesMan>();
+        public DbSet<SalesMan> SalePersons { get; set; }
     }
 }
