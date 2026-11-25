@@ -46,6 +46,8 @@ namespace TravelAgency
             _context.Cities.Add(newcity);
             _context.SaveChanges();
             dgvCities.DataSource = _context.Cities.ToList();
+            txtName.Clear();
+            txtCode.Clear();
         }
 
         private void CityForm_Load(object sender, EventArgs e)
@@ -59,24 +61,29 @@ namespace TravelAgency
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-        //    if (dgvCities.CurrentRow==null) 
-        //    {
-        //        MessageBox.Show("لطفا یک سطر را انتخاب کنید", "خطا", MessageBoxButtons.OK);
-        //        return;
-        //    }
+            if (dgvCities.CurrentRow == null)
+            {
+                MessageBox.Show("لطفا یک سطر را انتخاب کنید", "خطا", MessageBoxButtons.OK);
+                return;
+            }
 
-        //    var id =(Guid)dgvCities.CurrentRow.Cells[0].Value;
-        //    var city = _context.Cities.Find(id);
-        //    if (city!=null)
-        //    {
-        //        city.Name = txtName.Text.Trim();
-        //        city.AbbrCode = txtCode.Text.Trim();
-        //        _context.SaveChanges();
-        //        dgvCities.DataSource = _context.Cities.ToList();
-        //        MessageBox.Show("ویرایش انجام شد");
-        //    }
+            var id = (Guid)dgvCities.CurrentRow.Cells[0].Value;
+            var city = _context.Cities.Find(id);
+            if (city != null)
+            {
+                city.Name = txtName.Text.Trim();
+                city.AbbrCode = txtCode.Text.Trim();
+                _context.SaveChanges();
+                dgvCities.DataSource = _context.Cities.ToList();
+                MessageBox.Show("ویرایش انجام شد");
+            }
 
-          
+
+        }
+
+        private void dgvCities_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

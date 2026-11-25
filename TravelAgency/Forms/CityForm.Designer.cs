@@ -51,6 +51,7 @@
             dgvCities.Name = "dgvCities";
             dgvCities.Size = new Size(633, 189);
             dgvCities.TabIndex = 0;
+            dgvCities.CellClick += dgvCities_CellClick;
             // 
             // txtCode
             // 
