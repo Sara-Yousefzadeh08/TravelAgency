@@ -1,4 +1,6 @@
+using System.DirectoryServices.ActiveDirectory;
 using TravelAgency.Data;
+using TravelAgency.Forms;
 
 namespace TravelAgency
 {
@@ -19,6 +21,17 @@ namespace TravelAgency
             var context = new TravelContext();
             CityForm cityform = new CityForm(context);
             cityform.ShowDialog();
+        }
+
+        private void btnAgency_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnAirLine_Click(object sender, EventArgs e)
+        {
+            AirlineForm airlineform = new AirlineForm();
+            airlineform.ShowDialog();
         }
     }
 }

@@ -43,7 +43,7 @@ namespace TravelAgency
                 AbbrCode = txtCode.Text
 
             };
-            _context.Cities.Add(newcity);
+            _context.Cities.Update(newcity);
             _context.SaveChanges();
             dgvCities.DataSource = _context.Cities.ToList();
             txtName.Clear();
@@ -69,21 +69,59 @@ namespace TravelAgency
 
             var id = (Guid)dgvCities.CurrentRow.Cells[0].Value;
             var city = _context.Cities.Find(id);
-            if (city != null)
+            if (city == null)
             {
-                city.Name = txtName.Text.Trim();
-                city.AbbrCode = txtCode.Text.Trim();
-                _context.SaveChanges();
-                dgvCities.DataSource = _context.Cities.ToList();
-                MessageBox.Show("ویرایش انجام شد");
+                MessageBox.Show("شهر پیدا نشد");
+                return;
             }
-
-
+            city.Name = txtName.Text;
+            city.AbbrCode = txtCode.Text;
+            // _context.Cities.Update(id);
+            _context.SaveChanges();
+            dgvCities.DataSource = _context.Cities.ToList();
+            txtName.Clear();
+            txtCode.Clear();
+            MessageBox.Show("ویرایش انجام شد");
         }
 
         private void dgvCities_CellClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.RowIndex < 0)
+                return;
 
+            txtName.Text = dgvCities.Rows[e.RowIndex].Cells["Name"].Value.ToString();
+            txtCode.Text = dgvCities.Rows[e.RowIndex].Cells["AbbrCode"].Value.ToString();
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (dgvCities.CurrentRow == null)
+            {
+                MessageBox.Show("لطفا یک سطر را انتخاب کنید", "خطا", MessageBoxButtons.OK);
+                return;
+            }
+
+            var id = (Guid)dgvCities.CurrentRow.Cells[0].Value;
+            var city = _context.Cities.Find(id);
+
+            if (city == null)
+            {
+
+                MessageBox.Show("شهر پیدا نشد");
+                return;
+            }
+            else
+            {
+                DialogResult result = MessageBox.Show("ایا از حذف خود اطمینان دارید؟", "question", MessageBoxButtons.YesNo);
+                if (result == DialogResult.Yes)
+                {
+                    _context.Cities.Remove(city);
+                    _context.SaveChanges();
+                    dgvCities.DataSource = _context.Cities.ToList();
+                    txtName.Clear();
+                    txtCode.Clear();
+                }
+            }
         }
     }
 }

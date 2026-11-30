@@ -42,6 +42,8 @@
             // 
             // dgvCities
             // 
+            dgvCities.AllowUserToAddRows = false;
+            dgvCities.AllowUserToDeleteRows = false;
             dgvCities.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCities.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvCities.Dock = DockStyle.Bottom;
@@ -49,6 +51,7 @@
             dgvCities.Location = new Point(0, 114);
             dgvCities.MultiSelect = false;
             dgvCities.Name = "dgvCities";
+            dgvCities.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvCities.Size = new Size(633, 189);
             dgvCities.TabIndex = 0;
             dgvCities.CellClick += dgvCities_CellClick;
@@ -121,6 +124,7 @@
             btnDelete.TabIndex = 7;
             btnDelete.Text = "حذف";
             btnDelete.UseVisualStyleBackColor = false;
+            btnDelete.Click += btnDelete_Click;
             // 
             // btnReport
             // 

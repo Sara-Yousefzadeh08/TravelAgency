@@ -8,7 +8,7 @@ public class AirLine
     [Key] public Guid Id { get; set; }
     public string? Name { get; set; }
     public bool? IsDom { get; set; } = true;
-    public int? IataCode { get; set; }
+    public string? IataCode { get; set; }
     public string? Tel { get; set; }
 
 

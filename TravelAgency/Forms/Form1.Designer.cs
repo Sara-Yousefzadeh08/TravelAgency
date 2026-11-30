@@ -67,6 +67,7 @@
             btnAgency.TabIndex = 2;
             btnAgency.Text = "آژانس ها";
             btnAgency.UseVisualStyleBackColor = false;
+            btnAgency.Click += btnAgency_Click;
             // 
             // btnCity
             // 
@@ -101,6 +102,7 @@
             btnAirLine.TabIndex = 7;
             btnAirLine.Text = "ایرلاین ها";
             btnAirLine.UseVisualStyleBackColor = false;
+            btnAirLine.Click += btnAirLine_Click;
             // 
             // Form1
             // 

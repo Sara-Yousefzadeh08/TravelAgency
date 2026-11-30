@@ -59,8 +59,8 @@ namespace TravelAgency.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int?>("IataCode")
-                        .HasColumnType("int");
+                    b.Property<string>("IataCode")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("IsDom")
                         .HasColumnType("bit");

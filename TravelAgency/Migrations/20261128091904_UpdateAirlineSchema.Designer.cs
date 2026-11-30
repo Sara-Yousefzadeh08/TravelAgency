@@ -12,8 +12,8 @@ using TravelAgency.Data;
 namespace TravelAgency.Migrations
 {
     [DbContext(typeof(TravelContext))]
-    [Migration("20261124135946_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20261128091904_UpdateAirlineSchema")]
+    partial class UpdateAirlineSchema
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -62,8 +62,8 @@ namespace TravelAgency.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int?>("IataCode")
-                        .HasColumnType("int");
+                    b.Property<string>("IataCode")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool?>("IsDom")
                         .HasColumnType("bit");
