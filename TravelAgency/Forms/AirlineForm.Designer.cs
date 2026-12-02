@@ -78,6 +78,7 @@
             txtSearch.RightToLeft = RightToLeft.Yes;
             txtSearch.Size = new Size(567, 26);
             txtSearch.TabIndex = 0;
+            txtSearch.TextChanged += txtSearch_TextChanged;
             // 
             // button1
             // 
@@ -101,6 +102,7 @@
             button2.TabIndex = 15;
             button2.Text = "ویرایش";
             button2.UseVisualStyleBackColor = false;
+            button2.Click += button2_Click;
             // 
             // button3
             // 
@@ -112,6 +114,7 @@
             button3.TabIndex = 16;
             button3.Text = "حذف";
             button3.UseVisualStyleBackColor = false;
+            button3.Click += button3_Click;
             // 
             // button4
             // 
@@ -139,6 +142,7 @@
             groupBox1.TabStop = false;
             groupBox1.Tag = "";
             groupBox1.Text = "اطلاعات ایرلاین";
+            groupBox1.Enter += groupBox1_Enter;
             // 
             // AirlineForm
             // 
@@ -160,13 +164,13 @@
 
         #endregion
         private Panel panel1;
-        private TextBox txtSearch;
         private DataGridView dgvAirLine;
-        private Label label6;
         private Button button1;
         private Button button2;
         private Button button3;
         private Button button4;
         private GroupBox groupBox1;
+        private Label label6;
+        private TextBox txtSearch;
     }
 }

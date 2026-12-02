@@ -12,8 +12,8 @@ using TravelAgency.Data;
 namespace TravelAgency.Migrations
 {
     [DbContext(typeof(TravelContext))]
-    [Migration("20261128091904_UpdateAirlineSchema")]
-    partial class UpdateAirlineSchema
+    [Migration("20261202111201_AddAgencyColumns")]
+    partial class AddAgencyColumns
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -31,6 +31,9 @@ namespace TravelAgency.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("Address")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid?>("AirLineAccountManagerId")
                         .HasColumnType("uniqueidentifier");
 
@@ -41,6 +44,9 @@ namespace TravelAgency.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Tel")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");

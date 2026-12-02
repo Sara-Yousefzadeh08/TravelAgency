@@ -25,7 +25,8 @@ namespace TravelAgency
 
         private void btnAgency_Click(object sender, EventArgs e)
         {
-
+            AgencyForm agencyform = new AgencyForm();
+            agencyform.ShowDialog();
         }
 
         private void btnAirLine_Click(object sender, EventArgs e)

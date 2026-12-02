@@ -32,7 +32,6 @@
             panel1 = new Panel();
             btnAgency = new Button();
             btnCity = new Button();
-            btnLogin = new Button();
             btnAirLine = new Button();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -61,7 +60,7 @@
             // 
             btnAgency.BackColor = SystemColors.ActiveBorder;
             btnAgency.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAgency.Location = new Point(228, 141);
+            btnAgency.Location = new Point(228, 118);
             btnAgency.Name = "btnAgency";
             btnAgency.Size = new Size(157, 82);
             btnAgency.TabIndex = 2;
@@ -72,8 +71,8 @@
             // btnCity
             // 
             btnCity.BackColor = SystemColors.ActiveBorder;
-            btnCity.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnCity.Location = new Point(426, 142);
+            btnCity.Font = new Font("Tahoma", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnCity.Location = new Point(427, 118);
             btnCity.Name = "btnCity";
             btnCity.Size = new Size(163, 82);
             btnCity.TabIndex = 3;
@@ -81,22 +80,11 @@
             btnCity.UseVisualStyleBackColor = false;
             btnCity.Click += btnCity_Click;
             // 
-            // btnLogin
-            // 
-            btnLogin.BackColor = SystemColors.ActiveBorder;
-            btnLogin.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnLogin.Location = new Point(477, 247);
-            btnLogin.Name = "btnLogin";
-            btnLogin.Size = new Size(112, 41);
-            btnLogin.TabIndex = 6;
-            btnLogin.Text = "ورود";
-            btnLogin.UseVisualStyleBackColor = false;
-            // 
             // btnAirLine
             // 
             btnAirLine.BackColor = SystemColors.ActiveBorder;
             btnAirLine.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAirLine.Location = new Point(31, 142);
+            btnAirLine.Location = new Point(30, 118);
             btnAirLine.Name = "btnAirLine";
             btnAirLine.Size = new Size(157, 82);
             btnAirLine.TabIndex = 7;
@@ -108,14 +96,13 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(618, 324);
+            ClientSize = new Size(618, 236);
             Controls.Add(btnAirLine);
-            Controls.Add(btnLogin);
             Controls.Add(btnCity);
             Controls.Add(btnAgency);
             Controls.Add(panel1);
             Name = "Form1";
-            Text = "Form1";
+            Text = ".";
             Load += Form1_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
@@ -130,7 +117,6 @@
         private Button btnCity;
         private Button button3;
         private Button btnPerson;
-        private Button btnLogin;
         private Button button1;
         private Button btnAirLine;
     }
