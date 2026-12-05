@@ -31,7 +31,6 @@
             btnadd = new Button();
             btnEdit = new Button();
             btnDelete = new Button();
-            btnReport = new Button();
             panel1 = new Panel();
             dgvAgency = new DataGridView();
             txtSearch = new TextBox();
@@ -45,7 +44,7 @@
             // 
             btnadd.BackColor = SystemColors.ActiveBorder;
             btnadd.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnadd.Location = new Point(377, 54);
+            btnadd.Location = new Point(352, 48);
             btnadd.Name = "btnadd";
             btnadd.Size = new Size(108, 41);
             btnadd.TabIndex = 0;
@@ -57,7 +56,7 @@
             // 
             btnEdit.BackColor = SystemColors.ActiveBorder;
             btnEdit.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnEdit.Location = new Point(263, 54);
+            btnEdit.Location = new Point(200, 48);
             btnEdit.Name = "btnEdit";
             btnEdit.Size = new Size(97, 41);
             btnEdit.TabIndex = 1;
@@ -69,7 +68,7 @@
             // 
             btnDelete.BackColor = SystemColors.ActiveBorder;
             btnDelete.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnDelete.Location = new Point(141, 54);
+            btnDelete.Location = new Point(40, 48);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(100, 41);
             btnDelete.TabIndex = 2;
@@ -77,32 +76,22 @@
             btnDelete.UseVisualStyleBackColor = false;
             btnDelete.Click += btnDelete_Click;
             // 
-            // btnReport
-            // 
-            btnReport.BackColor = SystemColors.ActiveBorder;
-            btnReport.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnReport.Location = new Point(18, 54);
-            btnReport.Name = "btnReport";
-            btnReport.Size = new Size(96, 41);
-            btnReport.TabIndex = 3;
-            btnReport.Text = "گزارش";
-            btnReport.UseVisualStyleBackColor = false;
-            // 
             // panel1
             // 
             panel1.BackColor = SystemColors.ControlLight;
+            panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Controls.Add(dgvAgency);
             panel1.Controls.Add(txtSearch);
             panel1.Controls.Add(label1);
             panel1.Controls.Add(textBox1);
             panel1.Controls.Add(btnadd);
-            panel1.Controls.Add(btnReport);
             panel1.Controls.Add(btnDelete);
             panel1.Controls.Add(btnEdit);
             panel1.Location = new Point(22, 12);
             panel1.Name = "panel1";
             panel1.Size = new Size(502, 316);
             panel1.TabIndex = 5;
+            panel1.Paint += panel1_Paint;
             // 
             // dgvAgency
             // 
@@ -133,11 +122,12 @@
             // textBox1
             // 
             textBox1.BackColor = SystemColors.InactiveCaption;
+            textBox1.BorderStyle = BorderStyle.FixedSingle;
             textBox1.Dock = DockStyle.Top;
             textBox1.Font = new Font("Tahoma", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             textBox1.Location = new Point(0, 0);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(502, 30);
+            textBox1.Size = new Size(500, 30);
             textBox1.TabIndex = 5;
             textBox1.Text = "مدیریت آژانس ها";
             textBox1.TextAlign = HorizontalAlignment.Center;
@@ -163,7 +153,6 @@
         private Button btnadd;
         private Button btnEdit;
         private Button btnDelete;
-        private Button btnReport;
         private Panel panel1;
         private TextBox textBox1;
         private DataGridView dgvAgency;

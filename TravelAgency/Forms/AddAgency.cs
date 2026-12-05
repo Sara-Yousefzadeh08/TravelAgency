@@ -1,12 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using TravelAgency.Data;
+﻿using TravelAgency.Data;
 using TravelAgency.Model;
 
 namespace TravelAgency.Forms
@@ -29,7 +21,7 @@ namespace TravelAgency.Forms
         private void LoadCitiesToComboBox()
         {
             cmbCity.DataSource = _context.Cities.ToList();
-            cmbCity.DisplayMember = "Name"; 
+            cmbCity.DisplayMember = "Name";
             cmbCity.ValueMember = "Id";
         }
         private void LoadManagersToComboBox()
@@ -47,22 +39,22 @@ namespace TravelAgency.Forms
         }
         private void AddAgency_Load(object sender, EventArgs e)
         {
-           LoadManagersToComboBox();
-           LoadCitiesToComboBox();
-           if (SelectedAgencyId != Guid.Empty)
-           {
-               var agency = _context.Agencies.Find(SelectedAgencyId);
+            LoadManagersToComboBox();
+            LoadCitiesToComboBox();
+            if (SelectedAgencyId != Guid.Empty)
+            {
+                var agency = _context.Agencies.Find(SelectedAgencyId);
 
-               if (agency != null)
-               {
-                   txtName.Text = agency.Name;
-                   txtTel.Text = agency.Tel;
-                   txtAdrres.Text = agency.Address;
+                if (agency != null)
+                {
+                    txtName.Text = agency.Name;
+                    txtTel.Text = agency.Tel;
+                    txtAdrres.Text = agency.Address;
 
-                   cmbCity.SelectedValue = agency.CityId;
-                   cmbManager.SelectedValue = agency.ManagerId;
-               }
-           }
+                    cmbCity.SelectedValue = agency.CityId;
+                    cmbManager.SelectedValue = agency.ManagerId;
+                }
+            }
         }
 
         private void txtSave_Click(object sender, EventArgs e)
@@ -70,17 +62,17 @@ namespace TravelAgency.Forms
             if (string.IsNullOrWhiteSpace(txtName.Text))
             {
                 MessageBox.Show("لطفاً نام آژانس را وارد کنید.", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtName.Focus(); 
+                txtName.Focus();
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(txtTel.Text))
             {
                 MessageBox.Show("لطفاً شماره تلفن را وارد کنید.", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtTel.Focus(); 
+                txtTel.Focus();
                 return;
             }
-          
+
             if (cmbCity.SelectedValue == null || cmbManager.SelectedValue == null)
             {
                 MessageBox.Show("لطفاً شهر و مدیر آژانس را انتخاب کنید.", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -115,6 +107,21 @@ namespace TravelAgency.Forms
             _context.SaveChanges();
             DialogResult = DialogResult.OK;
             Close();
+        }
+
+        private void txtName_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbCity_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using TravelAgency.Data;
+﻿using TravelAgency.Data;
 
 namespace TravelAgency.Forms
 {
@@ -102,6 +95,17 @@ namespace TravelAgency.Forms
                         .ToList();
                 }
             }
+        }
+
+        private void btnReport_Click(object sender, EventArgs e)
+        {
+         
+
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

@@ -28,149 +28,209 @@
         /// </summary>
         private void InitializeComponent()
         {
-            panel1 = new Panel();
-            label6 = new Label();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AirlineForm));
             dgvAirLine = new DataGridView();
-            txtSearch = new TextBox();
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
-            button4 = new Button();
-            groupBox1 = new GroupBox();
-            panel1.SuspendLayout();
+            Id = new DataGridViewTextBoxColumn();
+            AirLineName = new DataGridViewTextBoxColumn();
+            IataCode = new DataGridViewTextBoxColumn();
+            Tel = new DataGridViewTextBoxColumn();
+            Manager = new DataGridViewTextBoxColumn();
+            IsDom = new DataGridViewTextBoxColumn();
+            panel2 = new Panel();
+            toolStrip1 = new ToolStrip();
+            toolStripButton1 = new ToolStripButton();
+            toolStripSeparator1 = new ToolStripSeparator();
+            toolStripButton2 = new ToolStripButton();
+            toolStripSeparator2 = new ToolStripSeparator();
+            toolStripButton3 = new ToolStripButton();
+            txtSearch = new ToolStripTextBox();
+            lblSearch = new ToolStripLabel();
             ((System.ComponentModel.ISupportInitialize)dgvAirLine).BeginInit();
-            groupBox1.SuspendLayout();
+            panel2.SuspendLayout();
+            toolStrip1.SuspendLayout();
             SuspendLayout();
-            // 
-            // panel1
-            // 
-            panel1.Controls.Add(label6);
-            panel1.Controls.Add(dgvAirLine);
-            panel1.Controls.Add(txtSearch);
-            panel1.Location = new Point(12, 137);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(673, 259);
-            panel1.TabIndex = 0;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Tahoma", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label6.Location = new Point(599, 13);
-            label6.Name = "label6";
-            label6.Size = new Size(76, 18);
-            label6.TabIndex = 2;
-            label6.Text = ": جستجو  ";
             // 
             // dgvAirLine
             // 
             dgvAirLine.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAirLine.Location = new Point(14, 45);
+            dgvAirLine.Columns.AddRange(new DataGridViewColumn[] { Id, AirLineName, IataCode, Tel, Manager, IsDom });
+            dgvAirLine.Location = new Point(8, 32);
+            dgvAirLine.MultiSelect = false;
             dgvAirLine.Name = "dgvAirLine";
-            dgvAirLine.Size = new Size(653, 205);
+            dgvAirLine.ReadOnly = true;
+            dgvAirLine.RightToLeft = RightToLeft.Yes;
+            dgvAirLine.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvAirLine.Size = new Size(848, 517);
             dgvAirLine.TabIndex = 1;
+            // 
+            // Id
+            // 
+            Id.HeaderText = "Id";
+            Id.Name = "Id";
+            Id.ReadOnly = true;
+            Id.Visible = false;
+            // 
+            // AirLineName
+            // 
+            AirLineName.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            AirLineName.DataPropertyName = "Name";
+            AirLineName.HeaderText = "نام";
+            AirLineName.Name = "AirLineName";
+            AirLineName.ReadOnly = true;
+            // 
+            // IataCode
+            // 
+            IataCode.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            IataCode.DataPropertyName = "IataCode";
+            IataCode.HeaderText = "کد یاتا";
+            IataCode.Name = "IataCode";
+            IataCode.ReadOnly = true;
+            // 
+            // Tel
+            // 
+            Tel.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Tel.DataPropertyName = "Tel";
+            Tel.HeaderText = "تلفن";
+            Tel.Name = "Tel";
+            Tel.ReadOnly = true;
+            // 
+            // Manager
+            // 
+            Manager.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Manager.DataPropertyName = "FullName";
+            Manager.HeaderText = "مدیر";
+            Manager.Name = "Manager";
+            Manager.ReadOnly = true;
+            // 
+            // IsDom
+            // 
+            IsDom.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            IsDom.DataPropertyName = "IsDomDesc";
+            IsDom.HeaderText = "داخلی/خارجی";
+            IsDom.Name = "IsDom";
+            IsDom.ReadOnly = true;
+            // 
+            // panel2
+            // 
+            panel2.BorderStyle = BorderStyle.FixedSingle;
+            panel2.Controls.Add(toolStrip1);
+            panel2.Controls.Add(dgvAirLine);
+            panel2.Location = new Point(8, 8);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(864, 560);
+            panel2.TabIndex = 2;
+            // 
+            // toolStrip1
+            // 
+            toolStrip1.BackColor = Color.Gainsboro;
+            toolStrip1.Items.AddRange(new ToolStripItem[] { toolStripButton1, toolStripSeparator1, toolStripButton2, toolStripSeparator2, toolStripButton3, txtSearch, lblSearch });
+            toolStrip1.Location = new Point(0, 0);
+            toolStrip1.Name = "toolStrip1";
+            toolStrip1.RightToLeft = RightToLeft.Yes;
+            toolStrip1.Size = new Size(862, 28);
+            toolStrip1.TabIndex = 17;
+            toolStrip1.Text = "toolStrip1";
+            // 
+            // toolStripButton1
+            // 
+            toolStripButton1.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripButton1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            toolStripButton1.Image = (Image)resources.GetObject("toolStripButton1.Image");
+            toolStripButton1.ImageTransparentColor = Color.Magenta;
+            toolStripButton1.Name = "toolStripButton1";
+            toolStripButton1.Size = new Size(59, 25);
+            toolStripButton1.Text = "افزودن";
+            toolStripButton1.Click += toolStripButtonNew_Click;
+            // 
+            // toolStripSeparator1
+            // 
+            toolStripSeparator1.Name = "toolStripSeparator1";
+            toolStripSeparator1.Size = new Size(6, 28);
+            // 
+            // toolStripButton2
+            // 
+            toolStripButton2.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripButton2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            toolStripButton2.Image = (Image)resources.GetObject("toolStripButton2.Image");
+            toolStripButton2.ImageTransparentColor = Color.Magenta;
+            toolStripButton2.Name = "toolStripButton2";
+            toolStripButton2.Size = new Size(62, 25);
+            toolStripButton2.Text = "ویرایش";
+            toolStripButton2.Click += toolStripButtonEdit_Click;
+            // 
+            // toolStripSeparator2
+            // 
+            toolStripSeparator2.AccessibleRole = AccessibleRole.Separator;
+            toolStripSeparator2.BackColor = Color.Black;
+            toolStripSeparator2.ForeColor = Color.Black;
+            toolStripSeparator2.Name = "toolStripSeparator2";
+            toolStripSeparator2.Size = new Size(6, 28);
+            // 
+            // toolStripButton3
+            // 
+            toolStripButton3.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripButton3.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            toolStripButton3.Image = (Image)resources.GetObject("toolStripButton3.Image");
+            toolStripButton3.ImageTransparentColor = Color.Magenta;
+            toolStripButton3.Name = "toolStripButton3";
+            toolStripButton3.Size = new Size(47, 25);
+            toolStripButton3.Text = "حذف";
+            toolStripButton3.Click += toolStripButtonDelete_Click;
             // 
             // txtSearch
             // 
-            txtSearch.Font = new Font("Dubai", 8.249999F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtSearch.Location = new Point(26, 13);
+            txtSearch.Alignment = ToolStripItemAlignment.Right;
+            txtSearch.BackColor = SystemColors.Control;
+            txtSearch.Margin = new Padding(9, 0, 1, 0);
             txtSearch.Name = "txtSearch";
-            txtSearch.RightToLeft = RightToLeft.Yes;
-            txtSearch.Size = new Size(567, 26);
-            txtSearch.TabIndex = 0;
+            txtSearch.Size = new Size(250, 28);
             txtSearch.TextChanged += txtSearch_TextChanged;
             // 
-            // button1
+            // lblSearch
             // 
-            button1.BackColor = SystemColors.AppWorkspace;
-            button1.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button1.Location = new Point(504, 42);
-            button1.Name = "button1";
-            button1.Size = new Size(163, 62);
-            button1.TabIndex = 14;
-            button1.Text = "افزودن";
-            button1.UseVisualStyleBackColor = false;
-            button1.Click += button1_Click;
-            // 
-            // button2
-            // 
-            button2.BackColor = SystemColors.AppWorkspace;
-            button2.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button2.Location = new Point(345, 42);
-            button2.Name = "button2";
-            button2.Size = new Size(153, 62);
-            button2.TabIndex = 15;
-            button2.Text = "ویرایش";
-            button2.UseVisualStyleBackColor = false;
-            button2.Click += button2_Click;
-            // 
-            // button3
-            // 
-            button3.BackColor = SystemColors.AppWorkspace;
-            button3.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button3.Location = new Point(180, 42);
-            button3.Name = "button3";
-            button3.Size = new Size(150, 62);
-            button3.TabIndex = 16;
-            button3.Text = "حذف";
-            button3.UseVisualStyleBackColor = false;
-            button3.Click += button3_Click;
-            // 
-            // button4
-            // 
-            button4.BackColor = SystemColors.AppWorkspace;
-            button4.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button4.Location = new Point(14, 42);
-            button4.Name = "button4";
-            button4.Size = new Size(148, 62);
-            button4.TabIndex = 17;
-            button4.Text = "گزارش";
-            button4.UseVisualStyleBackColor = false;
-            // 
-            // groupBox1
-            // 
-            groupBox1.Controls.Add(button4);
-            groupBox1.Controls.Add(button3);
-            groupBox1.Controls.Add(button2);
-            groupBox1.Controls.Add(button1);
-            groupBox1.Font = new Font("Tahoma", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            groupBox1.Location = new Point(12, 12);
-            groupBox1.Name = "groupBox1";
-            groupBox1.RightToLeft = RightToLeft.Yes;
-            groupBox1.Size = new Size(673, 119);
-            groupBox1.TabIndex = 1;
-            groupBox1.TabStop = false;
-            groupBox1.Tag = "";
-            groupBox1.Text = "اطلاعات ایرلاین";
-            groupBox1.Enter += groupBox1_Enter;
+            lblSearch.Alignment = ToolStripItemAlignment.Right;
+            lblSearch.Font = new Font("Arial", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblSearch.Name = "lblSearch";
+            lblSearch.Size = new Size(52, 25);
+            lblSearch.Text = "جستجو: ";
             // 
             // AirlineForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(697, 412);
-            Controls.Add(panel1);
-            Controls.Add(groupBox1);
+            BackColor = Color.Gainsboro;
+            ClientSize = new Size(881, 574);
+            Controls.Add(panel2);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "AirlineForm";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "AirlineForm";
+            Text = "ایرلاین";
             Load += AirlineForm_Load;
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvAirLine).EndInit();
-            groupBox1.ResumeLayout(false);
+            panel2.ResumeLayout(false);
+            panel2.PerformLayout();
+            toolStrip1.ResumeLayout(false);
+            toolStrip1.PerformLayout();
             ResumeLayout(false);
         }
 
         #endregion
-        private Panel panel1;
         private DataGridView dgvAirLine;
-        private Button button1;
-        private Button button2;
-        private Button button3;
-        private Button button4;
-        private GroupBox groupBox1;
-        private Label label6;
-        private TextBox txtSearch;
+        private Panel panel2;
+        private ToolStrip toolStrip1;
+        private ToolStripButton toolStripButton1;
+        private ToolStripSeparator toolStripSeparator1;
+        private ToolStripButton toolStripButton2;
+        private ToolStripSeparator toolStripSeparator2;
+        private ToolStripButton toolStripButton3;
+        private ToolStripTextBox txtSearch;
+        private ToolStripLabel lblSearch;
+        private DataGridViewTextBoxColumn Id;
+        private DataGridViewTextBoxColumn AirLineName;
+        private DataGridViewTextBoxColumn IataCode;
+        private DataGridViewTextBoxColumn Tel;
+        private DataGridViewTextBoxColumn Manager;
+        private DataGridViewTextBoxColumn IsDom;
     }
 }

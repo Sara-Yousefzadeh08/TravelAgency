@@ -1,142 +1,122 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
 using TravelAgency.Data;
+using TravelAgency.Model;
 
 namespace TravelAgency.Forms
 {
     public partial class AirlineForm : Form
     {
         private readonly TravelContext _context;
+        private List<dynamic> _allAirline = new();
+
         public AirlineForm()
         {
             InitializeComponent();
             _context = new TravelContext();
-
         }
 
-        private void textBox3_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void LoadAirlines()
-        {
-            dgvAirLine.DataSource = _context.AirLines
-                .Include(a => a.Manager)
-                .Select(a => new
-                {
-                    a.Id,
-                    نام_ایرلاین = a.Name,
-                    کد_یاتا = a.IataCode,
-                    تلفن = a.Tel,
-                    مدیر = a.Manager == null ? "بدون مدیر" : a.Manager.FirstName + " " + a.Manager.LastName,
-                    داخلی = a.IsDom
-                })
-                .ToList();
-
-            dgvAirLine.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        }
         public void AirlineForm_Load(object sender, EventArgs e)
         {
             LoadAirlines();
         }
-
-        private void button1_Click(object sender, EventArgs e)
+        private void LoadAirlines()
         {
-            AddAirLine add = new AddAirLine();
-            add.ShowDialog();
-            dgvAirLine.DataSource = _context.AirLines.ToList();
-            LoadAirlines();
-
-
+             _allAirline =  _context.AirLines
+                .Include(airLine => airLine.Manager)
+                .Select(airLine=>(dynamic)new
+                {
+                    airLine.Id,
+                    airLine.Name,
+                    airLine.IataCode,
+                    airLine.Tel,
+                    airLine.Manager.FullName,
+                    airLine.IsDomDesc
+                })
+                .ToList();
+             dgvAirLine.DataSource = _allAirline;
         }
 
-        private void groupBox1_Enter(object sender, EventArgs e)
+        private void toolStripButtonNew_Click(object sender, EventArgs e)
         {
+            var addAirLine = new AddAirLine();
+            addAirLine.ShowDialog();
+            LoadAirlines();
+        }
 
+        private void toolStripButtonEdit_Click(object sender, EventArgs e)
+        {
+            if (dgvAirLine.CurrentRow == null)
+            {
+                MessageBox.Show(@"لطفاً یک ایرلاین را انتخاب کنید.", @"خطا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var airlineId = (Guid?)dgvAirLine.CurrentRow.Cells["Id"].Value;
+            if (airlineId == Guid.Empty || airlineId == null)
+            {
+                MessageBox.Show("Test");
+                return;
+            }
+
+            var editForm = new AddAirLine { SelectedAirlineId = airlineId };
+
+            if (editForm.ShowDialog() == DialogResult.OK)
+                LoadAirlines();
+        }
+
+        private void toolStripButtonDelete_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (dgvAirLine.CurrentRow == null)
+                {
+                    MessageBox.Show("اول یک ایرلاین از جدول انتخاب کن.");
+                    return;
+                }
+
+                var airlineId = (Guid?)dgvAirLine.CurrentRow.Cells["Id"].Value;
+                if (airlineId == Guid.Empty || airlineId == null)
+                {
+                    MessageBox.Show("Test");
+                    return;
+                }
+
+                var result = MessageBox.Show(
+                    @"از حذف این ایرلاین مطمئنی؟",
+                    @"تأیید حذف",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Warning
+                );
+
+                if (result != DialogResult.Yes)
+                    return;
+
+                var airline = _context.AirLines.FirstOrDefault(airLine => airLine.Id == airlineId);
+                if (airline == null)
+                {
+                    MessageBox.Show(@"ایرلاین پیدا نشد");
+                    return;
+                }
+
+                _context.AirLines.Remove(airline);
+                _context.SaveChanges();
+
+                LoadAirlines();
+
+                MessageBox.Show(@"ایرلاین حذف شد");
+            }
+            catch (Exception exception)
+            {
+                MessageBox.Show(exception.Message);
+            }
         }
 
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
-            string search = txtSearch.Text.Trim();
-            dgvAirLine.DataSource = _context.AirLines
-                .Include(a => a.Manager)
-                .Where(a => a.Name.Contains(search) || a.IataCode.Contains(search)) // فیلتر بر اساس نام یا کد یاتا
-                .Select(a => new
-                {
-                    a.Id,
-                    نام_ایرلاین = a.Name,
-                    کد_یاتا = a.IataCode,
-                    تلفن = a.Tel,
-                    مدیر = a.Manager == null ? "بدون مدیر" : a.Manager.FirstName + " " + a.Manager.LastName
-                })
+            var search = txtSearch.Text.Trim();
+            dgvAirLine.DataSource = _allAirline
+                .Where(a => a.Name.Contains(search) || a.IataCode.Contains(search))
                 .ToList();
-
-            dgvAirLine.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            if (dgvAirLine.CurrentRow == null)
-            {
-                MessageBox.Show("لطفاً یک ایرلاین را از جدول انتخاب کنید.", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            var airlineId = (Guid)dgvAirLine.CurrentRow.Cells["Id"].Value;
-            var editForm = new AddAirLine();
-
-            editForm.SelectedAirlineId = airlineId;
-
-            if (editForm.ShowDialog() == DialogResult.OK)
-            {
-                LoadAirlines();
-            }
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-            if (dgvAirLine.CurrentRow == null)
-            {
-                MessageBox.Show("اول یک ایرلاین از جدول انتخاب کن.");
-                return;
-            }
-            Guid airlineId = Guid.Parse(
-                dgvAirLine.CurrentRow.Cells["Id"].Value.ToString()
-            );
-
-            var result = MessageBox.Show(
-                "از حذف این ایرلاین مطمئنی؟",
-                "تأیید حذف",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-            );
-
-            if (result != DialogResult.Yes)
-                return;
-
-            var airline = _context.AirLines.Find(airlineId);
-
-            if (airline == null)
-            {
-                MessageBox.Show("ایرلاین پیدا نشد.");
-                return;
-            }
-
-            _context.AirLines.Remove(airline);
-            _context.SaveChanges();
-
-            LoadAirlines();
-
-            MessageBox.Show("ایرلاین حذف شد.");
         }
     }
-
 }

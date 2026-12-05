@@ -1,11 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
 using TravelAgency.Data;
 using TravelAgency.Model;
 
@@ -43,7 +36,7 @@ namespace TravelAgency
                 AbbrCode = txtCode.Text
 
             };
-            _context.Cities.Update(newcity);
+            _context.Cities.Add(newcity);
             _context.SaveChanges();
             dgvCities.DataSource = _context.Cities.ToList();
             txtName.Clear();
@@ -76,7 +69,6 @@ namespace TravelAgency
             }
             city.Name = txtName.Text;
             city.AbbrCode = txtCode.Text;
-            // _context.Cities.Update(id);
             _context.SaveChanges();
             dgvCities.DataSource = _context.Cities.ToList();
             txtName.Clear();
@@ -122,6 +114,18 @@ namespace TravelAgency
                     txtCode.Clear();
                 }
             }
+        }
+
+        private void txtSearch_TextChanged(object sender, EventArgs e)
+        {
+            string Search = txtSearch.Text.Trim();
+            dgvCities.DataSource = _context.Cities.Include(a => a.Agencies)
+                .Where(a => a.Name.Contains(Search) || a.AbbrCode.Contains(Search)).Select(a => new
+                {
+                    نام_شهر = a.Name,
+                    کد_شهر = a.AbbrCode
+                }).ToList();
+            dgvCities.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
     }
 }

@@ -47,6 +47,7 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.ControlLight;
+            panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Controls.Add(txtSave);
             panel1.Controls.Add(cmbManager);
             panel1.Controls.Add(cmbCity);
@@ -63,6 +64,7 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(527, 294);
             panel1.TabIndex = 0;
+            panel1.Paint += panel1_Paint;
             // 
             // txtSave
             // 
@@ -91,6 +93,7 @@
             cmbCity.Name = "cmbCity";
             cmbCity.Size = new Size(121, 23);
             cmbCity.TabIndex = 11;
+            cmbCity.SelectedIndexChanged += cmbCity_SelectedIndexChanged;
             // 
             // txtAdrres
             // 
@@ -113,6 +116,7 @@
             txtName.Name = "txtName";
             txtName.Size = new Size(248, 23);
             txtName.TabIndex = 6;
+            txtName.TextChanged += txtName_TextChanged;
             // 
             // label5
             // 
@@ -168,11 +172,12 @@
             // textBox1
             // 
             textBox1.BackColor = SystemColors.InactiveCaption;
+            textBox1.BorderStyle = BorderStyle.FixedSingle;
             textBox1.Dock = DockStyle.Top;
             textBox1.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             textBox1.Location = new Point(0, 0);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(527, 27);
+            textBox1.Size = new Size(525, 27);
             textBox1.TabIndex = 0;
             textBox1.Text = "ثبت / ویرایش آژانس";
             textBox1.TextAlign = HorizontalAlignment.Center;

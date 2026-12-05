@@ -36,7 +36,8 @@
             btnAdd = new Button();
             btnUpdate = new Button();
             btnDelete = new Button();
-            btnReport = new Button();
+            label3 = new Label();
+            txtSearch = new TextBox();
             ((System.ComponentModel.ISupportInitialize)dgvCities).BeginInit();
             SuspendLayout();
             // 
@@ -48,17 +49,17 @@
             dgvCities.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvCities.Dock = DockStyle.Bottom;
             dgvCities.ImeMode = ImeMode.Hiragana;
-            dgvCities.Location = new Point(0, 114);
+            dgvCities.Location = new Point(0, 136);
             dgvCities.MultiSelect = false;
             dgvCities.Name = "dgvCities";
             dgvCities.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCities.Size = new Size(633, 189);
+            dgvCities.Size = new Size(633, 167);
             dgvCities.TabIndex = 0;
             dgvCities.CellClick += dgvCities_CellClick;
             // 
             // txtCode
             // 
-            txtCode.Location = new Point(423, 70);
+            txtCode.Location = new Point(424, 64);
             txtCode.Name = "txtCode";
             txtCode.Size = new Size(100, 23);
             txtCode.TabIndex = 1;
@@ -74,7 +75,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Tahoma", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(529, 22);
+            label1.Location = new Point(560, 24);
             label1.Name = "label1";
             label1.Size = new Size(74, 18);
             label1.TabIndex = 3;
@@ -84,7 +85,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Tahoma", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(529, 70);
+            label2.Location = new Point(536, 64);
             label2.Name = "label2";
             label2.Size = new Size(92, 18);
             label2.TabIndex = 4;
@@ -94,7 +95,7 @@
             // 
             btnAdd.BackColor = SystemColors.ControlLight;
             btnAdd.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnAdd.Location = new Point(74, 6);
+            btnAdd.Location = new Point(144, 32);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(129, 47);
             btnAdd.TabIndex = 5;
@@ -106,7 +107,7 @@
             // 
             btnUpdate.BackColor = SystemColors.ControlLight;
             btnUpdate.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnUpdate.Location = new Point(252, 6);
+            btnUpdate.Location = new Point(280, 32);
             btnUpdate.Name = "btnUpdate";
             btnUpdate.Size = new Size(120, 47);
             btnUpdate.TabIndex = 6;
@@ -118,7 +119,7 @@
             // 
             btnDelete.BackColor = SystemColors.ControlLight;
             btnDelete.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnDelete.Location = new Point(74, 59);
+            btnDelete.Location = new Point(8, 32);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(129, 43);
             btnDelete.TabIndex = 7;
@@ -126,23 +127,31 @@
             btnDelete.UseVisualStyleBackColor = false;
             btnDelete.Click += btnDelete_Click;
             // 
-            // btnReport
+            // label3
             // 
-            btnReport.BackColor = SystemColors.ControlLight;
-            btnReport.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnReport.Location = new Point(252, 59);
-            btnReport.Name = "btnReport";
-            btnReport.Size = new Size(120, 43);
-            btnReport.TabIndex = 8;
-            btnReport.Text = "گزارش";
-            btnReport.UseVisualStyleBackColor = false;
+            label3.AutoSize = true;
+            label3.Font = new Font("Tahoma", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label3.Location = new Point(560, 104);
+            label3.Name = "label3";
+            label3.Size = new Size(66, 18);
+            label3.TabIndex = 8;
+            label3.Text = ": جستجو";
+            // 
+            // txtSearch
+            // 
+            txtSearch.Location = new Point(264, 104);
+            txtSearch.Name = "txtSearch";
+            txtSearch.Size = new Size(260, 23);
+            txtSearch.TabIndex = 9;
+            txtSearch.TextChanged += txtSearch_TextChanged;
             // 
             // CityForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(633, 303);
-            Controls.Add(btnReport);
+            Controls.Add(txtSearch);
+            Controls.Add(label3);
             Controls.Add(btnDelete);
             Controls.Add(btnUpdate);
             Controls.Add(btnAdd);
@@ -170,6 +179,7 @@
         private Button btnAdd;
         private Button btnUpdate;
         private Button btnDelete;
-        private Button btnReport;
+        private Label label3;
+        private TextBox txtSearch;
     }
 }

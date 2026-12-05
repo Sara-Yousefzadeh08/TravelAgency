@@ -1,6 +1,6 @@
 ﻿namespace TravelAgency
 {
-    partial class Form1
+    partial class FormMain
     {
         /// <summary>
         ///  Required designer variable.
@@ -39,10 +39,11 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.BackColor = SystemColors.HighlightText;
+            label1.Font = new Font("Tahoma", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label1.Location = new Point(96, 9);
             label1.Name = "label1";
-            label1.Size = new Size(411, 45);
+            label1.Size = new Size(411, 39);
             label1.TabIndex = 0;
             label1.Text = "مدیریت آژانس های هواپیمایی";
             // 
@@ -51,6 +52,7 @@
             panel1.BackColor = SystemColors.MenuHighlight;
             panel1.Controls.Add(label1);
             panel1.Dock = DockStyle.Top;
+            panel1.Font = new Font("Tahoma", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
             panel1.Size = new Size(618, 69);
@@ -59,8 +61,8 @@
             // btnAgency
             // 
             btnAgency.BackColor = SystemColors.ActiveBorder;
-            btnAgency.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAgency.Location = new Point(228, 118);
+            btnAgency.Font = new Font("Tahoma", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnAgency.Location = new Point(224, 104);
             btnAgency.Name = "btnAgency";
             btnAgency.Size = new Size(157, 82);
             btnAgency.TabIndex = 2;
@@ -71,8 +73,8 @@
             // btnCity
             // 
             btnCity.BackColor = SystemColors.ActiveBorder;
-            btnCity.Font = new Font("Tahoma", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnCity.Location = new Point(427, 118);
+            btnCity.Font = new Font("Tahoma", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnCity.Location = new Point(424, 104);
             btnCity.Name = "btnCity";
             btnCity.Size = new Size(163, 82);
             btnCity.TabIndex = 3;
@@ -83,8 +85,8 @@
             // btnAirLine
             // 
             btnAirLine.BackColor = SystemColors.ActiveBorder;
-            btnAirLine.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAirLine.Location = new Point(30, 118);
+            btnAirLine.Font = new Font("Tahoma", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnAirLine.Location = new Point(24, 104);
             btnAirLine.Name = "btnAirLine";
             btnAirLine.Size = new Size(157, 82);
             btnAirLine.TabIndex = 7;
@@ -92,7 +94,7 @@
             btnAirLine.UseVisualStyleBackColor = false;
             btnAirLine.Click += btnAirLine_Click;
             // 
-            // Form1
+            // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -101,9 +103,9 @@
             Controls.Add(btnCity);
             Controls.Add(btnAgency);
             Controls.Add(panel1);
-            Name = "Form1";
-            Text = ".";
-            Load += Form1_Load;
+            Name = "FormMain";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "TravelAgency";
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ResumeLayout(false);

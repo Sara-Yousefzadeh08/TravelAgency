@@ -115,6 +115,7 @@
             // 
             // panel1
             // 
+            panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Controls.Add(rdiodom);
             panel1.Controls.Add(cmbManager);
             panel1.Controls.Add(label4);
@@ -165,12 +166,13 @@
             // textBox2
             // 
             textBox2.BackColor = SystemColors.InactiveCaption;
+            textBox2.BorderStyle = BorderStyle.FixedSingle;
             textBox2.Dock = DockStyle.Top;
             textBox2.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             textBox2.Location = new Point(0, 0);
             textBox2.Multiline = true;
             textBox2.Name = "textBox2";
-            textBox2.Size = new Size(645, 38);
+            textBox2.Size = new Size(643, 38);
             textBox2.TabIndex = 33;
             textBox2.Text = "اطلاعات اصلی ایرلاین";
             textBox2.TextAlign = HorizontalAlignment.Right;
@@ -178,6 +180,7 @@
             // 
             // panel2
             // 
+            panel2.BorderStyle = BorderStyle.FixedSingle;
             panel2.Controls.Add(button1);
             panel2.Controls.Add(dgvSalePerson);
             panel2.Controls.Add(textBox1);
@@ -208,11 +211,12 @@
             // textBox1
             // 
             textBox1.BackColor = SystemColors.InactiveCaption;
+            textBox1.BorderStyle = BorderStyle.FixedSingle;
             textBox1.Dock = DockStyle.Top;
             textBox1.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             textBox1.Location = new Point(0, 0);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(645, 27);
+            textBox1.Size = new Size(643, 27);
             textBox1.TabIndex = 0;
             textBox1.Text = "کارشناسان فروش";
             textBox1.TextAlign = HorizontalAlignment.Right;

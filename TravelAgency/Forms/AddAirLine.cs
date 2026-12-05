@@ -1,13 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using TravelAgency.Data;
+﻿using TravelAgency.Data;
 using TravelAgency.Model;
-using System.Linq;
 
 namespace TravelAgency.Forms
 {
@@ -16,7 +8,7 @@ namespace TravelAgency.Forms
         private readonly TravelContext _context;
 
 
-        public Guid SelectedAirlineId = Guid.Empty;
+        public Guid? SelectedAirlineId { get; set; }
 
         public AddAirLine()
         {
@@ -24,7 +16,40 @@ namespace TravelAgency.Forms
             _context = new TravelContext();
 
         }
+        private void LoadManagersToComboBox()
+        {
+            var persons = _context.Persons.ToList();
 
+            cmbManager.DataSource = persons.Select(p => new
+            {
+                p.Id,
+                FullName = p.FirstName + " " + p.LastName
+            }).ToList();
+
+            cmbManager.DisplayMember = "FullName";
+            cmbManager.ValueMember = "Id";
+        }
+        private void LoadSalesPersonsToGrid()
+        {
+            Guid? selectedManagerId = null;
+            if (cmbManager.SelectedValue != null && Guid.TryParse(cmbManager.SelectedValue.ToString(), out Guid mId))
+            {
+                selectedManagerId = mId;
+            }
+
+            dgvSalePerson.DataSource = _context.Persons
+                .Where(p => selectedManagerId == null || p.Id != selectedManagerId.Value)
+                .Select(p => new
+                {
+                    p.Id,
+                    نام = p.FirstName,
+                    نام_خانوادگی = p.LastName,
+                    کد_ملی = p.NationalNo
+                }).ToList();
+            dgvSalePerson.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.Fill;
+
+        }
         private void btnAdd_Click(object sender, EventArgs e)
         {
             PersonFormAddEdite manageradd = new PersonFormAddEdite();
@@ -33,7 +58,6 @@ namespace TravelAgency.Forms
                 LoadManagersToComboBox();
                 cmbManager.SelectedIndex = cmbManager.Items.Count - 1;
             }
-
         }
 
         private void AddAirLine_Load(object sender, EventArgs e)
@@ -71,40 +95,8 @@ namespace TravelAgency.Forms
                 LoadSalesPersonsToGrid();
             }
         }
-        private void LoadManagersToComboBox()
-        {
-            var persons = _context.Persons.ToList();
-
-            cmbManager.DataSource = persons.Select(p => new
-            {
-                p.Id,
-                FullName = p.FirstName + " " + p.LastName
-            }).ToList();
-
-            cmbManager.DisplayMember = "FullName";
-            cmbManager.ValueMember = "Id";
-        }
-        private void LoadSalesPersonsToGrid()
-        {
-            Guid? selectedManagerId = null;
-            if (cmbManager.SelectedValue != null && Guid.TryParse(cmbManager.SelectedValue.ToString(), out Guid mId))
-            {
-                selectedManagerId = mId;
-            }
-
-            dgvSalePerson.DataSource = _context.Persons
-                .Where(p => selectedManagerId == null || p.Id != selectedManagerId.Value)
-                .Select(p => new
-                {
-                    p.Id,
-                    نام = p.FirstName,
-                    نام_خانوادگی = p.LastName,
-                    کد_ملی = p.NationalNo
-                }).ToList();
-            dgvSalePerson.AutoSizeColumnsMode =
-                DataGridViewAutoSizeColumnsMode.Fill;
-
-        }
+      
+     
 
         private void cmbManager_SelectedIndexChanged(object sender, EventArgs e)
         {
