@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AddAirLine));
             txtTel = new TextBox();
             txtCode = new TextBox();
             txtName = new TextBox();
@@ -41,13 +42,18 @@
             label4 = new Label();
             textBox2 = new TextBox();
             panel2 = new Panel();
-            button1 = new Button();
             dgvSalePerson = new DataGridView();
+            toolStrip1 = new ToolStrip();
+            toolStripButton1 = new ToolStripButton();
             textBox1 = new TextBox();
             button3 = new Button();
+            Id = new DataGridViewTextBoxColumn();
+            FullName = new DataGridViewTextBoxColumn();
+            nationalcode = new DataGridViewTextBoxColumn();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSalePerson).BeginInit();
+            toolStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // txtTel
@@ -181,32 +187,46 @@
             // panel2
             // 
             panel2.BorderStyle = BorderStyle.FixedSingle;
-            panel2.Controls.Add(button1);
             panel2.Controls.Add(dgvSalePerson);
+            panel2.Controls.Add(toolStrip1);
             panel2.Controls.Add(textBox1);
             panel2.Location = new Point(12, 261);
             panel2.Name = "panel2";
             panel2.Size = new Size(645, 274);
             panel2.TabIndex = 34;
             // 
-            // button1
-            // 
-            button1.Font = new Font("Tahoma", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            button1.Location = new Point(527, 33);
-            button1.Name = "button1";
-            button1.Size = new Size(105, 30);
-            button1.TabIndex = 2;
-            button1.Text = "شخص جدید";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
-            // 
             // dgvSalePerson
             // 
+            dgvSalePerson.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSalePerson.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvSalePerson.Location = new Point(16, 69);
+            dgvSalePerson.Columns.AddRange(new DataGridViewColumn[] { Id, FullName, nationalcode });
+            dgvSalePerson.Location = new Point(16, 64);
             dgvSalePerson.Name = "dgvSalePerson";
-            dgvSalePerson.Size = new Size(616, 192);
-            dgvSalePerson.TabIndex = 1;
+            dgvSalePerson.RightToLeft = RightToLeft.Yes;
+            dgvSalePerson.Size = new Size(624, 192);
+            dgvSalePerson.TabIndex = 3;
+            // 
+            // toolStrip1
+            // 
+            toolStrip1.BackColor = Color.Gainsboro;
+            toolStrip1.Items.AddRange(new ToolStripItem[] { toolStripButton1 });
+            toolStrip1.Location = new Point(0, 27);
+            toolStrip1.Name = "toolStrip1";
+            toolStrip1.RightToLeft = RightToLeft.Yes;
+            toolStrip1.Size = new Size(643, 26);
+            toolStrip1.TabIndex = 2;
+            toolStrip1.Text = "toolStrip1";
+            // 
+            // toolStripButton1
+            // 
+            toolStripButton1.DisplayStyle = ToolStripItemDisplayStyle.Text;
+            toolStripButton1.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            toolStripButton1.Image = (Image)resources.GetObject("toolStripButton1.Image");
+            toolStripButton1.ImageTransparentColor = Color.Magenta;
+            toolStripButton1.Name = "toolStripButton1";
+            toolStripButton1.Size = new Size(97, 23);
+            toolStripButton1.Text = "شخص جدید";
+            toolStripButton1.Click += toolStripButton1_Click;
             // 
             // textBox1
             // 
@@ -233,6 +253,24 @@
             button3.UseVisualStyleBackColor = false;
             button3.Click += button3_Click;
             // 
+            // Id
+            // 
+            Id.DataPropertyName = "Id";
+            Id.HeaderText = "Id";
+            Id.Name = "Id";
+            // 
+            // FullName
+            // 
+            FullName.DataPropertyName = "FullName";
+            FullName.HeaderText = "نام";
+            FullName.Name = "FullName";
+            // 
+            // nationalcode
+            // 
+            nationalcode.DataPropertyName = "nationalcode";
+            nationalcode.HeaderText = "کدملی";
+            nationalcode.Name = "nationalcode";
+            // 
             // AddAirLine
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -250,6 +288,8 @@
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSalePerson).EndInit();
+            toolStrip1.ResumeLayout(false);
+            toolStrip1.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -266,10 +306,14 @@
         private TextBox textBox2;
         private ComboBox cmbManager;
         private Label label4;
-        private DataGridView dgvSalePerson;
         private TextBox textBox1;
         private Button button3;
-        private Button button1;
         private RadioButton rdiodom;
+        private ToolStrip toolStrip1;
+        private ToolStripButton toolStripButton1;
+        private DataGridView dgvSalePerson;
+        private DataGridViewTextBoxColumn Id;
+        private DataGridViewTextBoxColumn FullName;
+        private DataGridViewTextBoxColumn nationalcode;
     }
 }

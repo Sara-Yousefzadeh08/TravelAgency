@@ -1,4 +1,5 @@
-﻿using TravelAgency.Data;
+﻿using System.ComponentModel;
+using TravelAgency.Data;
 using TravelAgency.Model;
 
 namespace TravelAgency.Forms
@@ -7,7 +8,7 @@ namespace TravelAgency.Forms
     {
         private readonly TravelContext _context;
 
-
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Guid? SelectedAirlineId { get; set; }
 
         public AddAirLine()
@@ -38,17 +39,12 @@ namespace TravelAgency.Forms
             }
 
             dgvSalePerson.DataSource = _context.Persons
-                .Where(p => selectedManagerId == null || p.Id != selectedManagerId.Value)
-                .Select(p => new
+                .Where(Saleperson => selectedManagerId == null || Saleperson.Id != selectedManagerId.Value)
+                .Select(Saleperson => new
                 {
-                    p.Id,
-                    نام = p.FirstName,
-                    نام_خانوادگی = p.LastName,
-                    کد_ملی = p.NationalNo
+                   Saleperson.FullName,
+                   Saleperson.NationalNo
                 }).ToList();
-            dgvSalePerson.AutoSizeColumnsMode =
-                DataGridViewAutoSizeColumnsMode.Fill;
-
         }
         private void btnAdd_Click(object sender, EventArgs e)
         {
@@ -56,16 +52,14 @@ namespace TravelAgency.Forms
             if (manageradd.ShowDialog() == DialogResult.OK)
             {
                 LoadManagersToComboBox();
-                cmbManager.SelectedIndex = cmbManager.Items.Count - 1;
             }
         }
-
         private void AddAirLine_Load(object sender, EventArgs e)
         {
             LoadManagersToComboBox();
             LoadSalesPersonsToGrid();
 
-            if (SelectedAirlineId != Guid.Empty)
+            if (SelectedAirlineId != null)
             {
                 var airline = _context.AirLines.Find(SelectedAirlineId);
                 if (airline != null)
@@ -74,30 +68,17 @@ namespace TravelAgency.Forms
                     txtCode.Text = airline.IataCode;
                     txtTel.Text = airline.Tel;
 
-                  
                     if (airline.ManagerId.HasValue)
                     {
                         cmbManager.SelectedValue = airline.ManagerId.Value;
                     }
                     else
                     {
-                        cmbManager.SelectedIndex = -1; 
+                        cmbManager.SelectedIndex = -1;
                     }
                 }
             }
         }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            PersonFormAddEdite frm = new PersonFormAddEdite();
-            if (frm.ShowDialog() == DialogResult.OK)
-            {
-                LoadSalesPersonsToGrid();
-            }
-        }
-      
-     
-
         private void cmbManager_SelectedIndexChanged(object sender, EventArgs e)
         {
             LoadSalesPersonsToGrid();
@@ -105,7 +86,7 @@ namespace TravelAgency.Forms
 
         private void button3_Click(object sender, EventArgs e)
         {
-            Guid? selectedManagerId = null;
+            Guid? selectedManagerId=null;
             if (cmbManager.SelectedValue != null && Guid.TryParse(cmbManager.SelectedValue.ToString(), out Guid mId))
             {
                 selectedManagerId = mId;
@@ -147,6 +128,14 @@ namespace TravelAgency.Forms
             this.Close();
         }
 
+        private void toolStripButton1_Click(object sender, EventArgs e)
+        {
+            PersonFormAddEdite frm = new PersonFormAddEdite();
+            if (frm.ShowDialog() == DialogResult.OK)
+            {
+                LoadSalesPersonsToGrid();
+            }
+        }
     }
 }
 

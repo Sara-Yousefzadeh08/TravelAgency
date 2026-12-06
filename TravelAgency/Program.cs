@@ -1,3 +1,5 @@
+using TravelAgency.Forms;
+
 namespace TravelAgency
 {
     internal static class Program

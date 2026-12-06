@@ -12,8 +12,8 @@ using TravelAgency.Data;
 namespace TravelAgency.Migrations
 {
     [DbContext(typeof(TravelContext))]
-    [Migration("20261202111201_AddAgencyColumns")]
-    partial class AddAgencyColumns
+    [Migration("20261206060813_AddUserTable")]
+    partial class AddUserTable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -150,6 +150,23 @@ namespace TravelAgency.Migrations
                         .HasFilter("[PersonId] IS NOT NULL");
 
                     b.ToTable("SalePersons");
+                });
+
+            modelBuilder.Entity("TravelAgency.Model.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Password")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("TravelAgency.Model.Agency", b =>

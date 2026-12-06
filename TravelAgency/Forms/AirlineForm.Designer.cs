@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AirlineForm));
             dgvAirLine = new DataGridView();
             Id = new DataGridViewTextBoxColumn();
             AirLineName = new DataGridViewTextBoxColumn();
@@ -133,12 +132,12 @@
             // 
             // toolStripButton1
             // 
-            toolStripButton1.DisplayStyle = ToolStripItemDisplayStyle.Text;
             toolStripButton1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            toolStripButton1.Image = (Image)resources.GetObject("toolStripButton1.Image");
+            toolStripButton1.Image = Properties.Resources.plus;
+            toolStripButton1.ImageAlign = ContentAlignment.MiddleLeft;
             toolStripButton1.ImageTransparentColor = Color.Magenta;
             toolStripButton1.Name = "toolStripButton1";
-            toolStripButton1.Size = new Size(59, 25);
+            toolStripButton1.Size = new Size(75, 25);
             toolStripButton1.Text = "افزودن";
             toolStripButton1.Click += toolStripButtonNew_Click;
             // 
@@ -149,12 +148,11 @@
             // 
             // toolStripButton2
             // 
-            toolStripButton2.DisplayStyle = ToolStripItemDisplayStyle.Text;
             toolStripButton2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            toolStripButton2.Image = (Image)resources.GetObject("toolStripButton2.Image");
+            toolStripButton2.Image = Properties.Resources.update;
             toolStripButton2.ImageTransparentColor = Color.Magenta;
             toolStripButton2.Name = "toolStripButton2";
-            toolStripButton2.Size = new Size(62, 25);
+            toolStripButton2.Size = new Size(78, 25);
             toolStripButton2.Text = "ویرایش";
             toolStripButton2.Click += toolStripButtonEdit_Click;
             // 
@@ -168,12 +166,11 @@
             // 
             // toolStripButton3
             // 
-            toolStripButton3.DisplayStyle = ToolStripItemDisplayStyle.Text;
             toolStripButton3.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            toolStripButton3.Image = (Image)resources.GetObject("toolStripButton3.Image");
+            toolStripButton3.Image = Properties.Resources.delete;
             toolStripButton3.ImageTransparentColor = Color.Magenta;
             toolStripButton3.Name = "toolStripButton3";
-            toolStripButton3.Size = new Size(47, 25);
+            toolStripButton3.Size = new Size(63, 25);
             toolStripButton3.Text = "حذف";
             toolStripButton3.Click += toolStripButtonDelete_Click;
             // 

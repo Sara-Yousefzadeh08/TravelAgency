@@ -7,16 +7,11 @@ namespace TravelAgency.Forms
     {
         private readonly TravelContext _context;
         [System.ComponentModel.Browsable(false)]
-        public Guid SelectedAgencyId = Guid.Empty;
+        public Guid? SelectedAgencyId;
         public AddAgency()
         {
             InitializeComponent();
             _context = new TravelContext();
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
         }
         private void LoadCitiesToComboBox()
         {
@@ -30,7 +25,7 @@ namespace TravelAgency.Forms
 
             cmbManager.DataSource = persons.Select(p => new
             {
-                p.Id,
+               // p.Id,
                 FullName = p.FirstName + " " + p.LastName
             }).ToList();
 
@@ -50,13 +45,11 @@ namespace TravelAgency.Forms
                     txtName.Text = agency.Name;
                     txtTel.Text = agency.Tel;
                     txtAdrres.Text = agency.Address;
-
                     cmbCity.SelectedValue = agency.CityId;
                     cmbManager.SelectedValue = agency.ManagerId;
                 }
             }
         }
-
         private void txtSave_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtName.Text))
@@ -107,21 +100,6 @@ namespace TravelAgency.Forms
             _context.SaveChanges();
             DialogResult = DialogResult.OK;
             Close();
-        }
-
-        private void txtName_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void cmbCity_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void panel1_Paint(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }

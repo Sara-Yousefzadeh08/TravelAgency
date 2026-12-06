@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using TravelAgency.Data;
 using TravelAgency.Forms;
 
@@ -12,6 +13,7 @@ namespace TravelAgency
 
         private void btnCity_Click(object sender, EventArgs e)
         {
+           
             var context = new TravelContext();
             var cityForm = new CityForm(context);
             cityForm.ShowDialog();

@@ -33,12 +33,18 @@
             txtName = new TextBox();
             label1 = new Label();
             label2 = new Label();
-            btnAdd = new Button();
-            btnUpdate = new Button();
-            btnDelete = new Button();
-            label3 = new Label();
-            txtSearch = new TextBox();
+            panel1 = new Panel();
+            toolStrip1 = new ToolStrip();
+            txtSearch = new ToolStripTextBox();
+            btnAdd = new ToolStripButton();
+            btnEdit = new ToolStripButton();
+            btnDelete = new ToolStripButton();
+            toolStripLabel2 = new ToolStripLabel();
+            CityNamee = new DataGridViewTextBoxColumn();
+            AbbrCode = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvCities).BeginInit();
+            panel1.SuspendLayout();
+            toolStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // dgvCities
@@ -47,26 +53,27 @@
             dgvCities.AllowUserToDeleteRows = false;
             dgvCities.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCities.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCities.Dock = DockStyle.Bottom;
+            dgvCities.Columns.AddRange(new DataGridViewColumn[] { CityNamee, AbbrCode });
             dgvCities.ImeMode = ImeMode.Hiragana;
-            dgvCities.Location = new Point(0, 136);
+            dgvCities.Location = new Point(8, 64);
             dgvCities.MultiSelect = false;
             dgvCities.Name = "dgvCities";
+            dgvCities.RightToLeft = RightToLeft.Yes;
             dgvCities.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCities.Size = new Size(633, 167);
+            dgvCities.Size = new Size(848, 480);
             dgvCities.TabIndex = 0;
             dgvCities.CellClick += dgvCities_CellClick;
             // 
             // txtCode
             // 
-            txtCode.Location = new Point(424, 64);
+            txtCode.Location = new Point(480, 32);
             txtCode.Name = "txtCode";
             txtCode.Size = new Size(100, 23);
             txtCode.TabIndex = 1;
             // 
             // txtName
             // 
-            txtName.Location = new Point(423, 22);
+            txtName.Location = new Point(688, 32);
             txtName.Name = "txtName";
             txtName.Size = new Size(100, 23);
             txtName.TabIndex = 2;
@@ -75,7 +82,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Tahoma", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(560, 24);
+            label1.Location = new Point(792, 32);
             label1.Name = "label1";
             label1.Size = new Size(74, 18);
             label1.TabIndex = 3;
@@ -85,88 +92,113 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Tahoma", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label2.Location = new Point(536, 64);
+            label2.Location = new Point(584, 32);
             label2.Name = "label2";
             label2.Size = new Size(92, 18);
             label2.TabIndex = 4;
             label2.Text = ": کد اختصاری";
             // 
-            // btnAdd
+            // panel1
             // 
-            btnAdd.BackColor = SystemColors.ControlLight;
-            btnAdd.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnAdd.Location = new Point(144, 32);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(129, 47);
-            btnAdd.TabIndex = 5;
-            btnAdd.Text = "افزودن";
-            btnAdd.UseVisualStyleBackColor = false;
-            btnAdd.Click += btnAdd_Click;
+            panel1.BackColor = Color.Gainsboro;
+            panel1.Controls.Add(toolStrip1);
+            panel1.Controls.Add(txtName);
+            panel1.Controls.Add(dgvCities);
+            panel1.Controls.Add(label1);
+            panel1.Controls.Add(label2);
+            panel1.Controls.Add(txtCode);
+            panel1.Location = new Point(8, 8);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(864, 552);
+            panel1.TabIndex = 10;
             // 
-            // btnUpdate
+            // toolStrip1
             // 
-            btnUpdate.BackColor = SystemColors.ControlLight;
-            btnUpdate.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnUpdate.Location = new Point(280, 32);
-            btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(120, 47);
-            btnUpdate.TabIndex = 6;
-            btnUpdate.Text = "ویرایش";
-            btnUpdate.UseVisualStyleBackColor = false;
-            btnUpdate.Click += btnUpdate_Click;
-            // 
-            // btnDelete
-            // 
-            btnDelete.BackColor = SystemColors.ControlLight;
-            btnDelete.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            btnDelete.Location = new Point(8, 32);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(129, 43);
-            btnDelete.TabIndex = 7;
-            btnDelete.Text = "حذف";
-            btnDelete.UseVisualStyleBackColor = false;
-            btnDelete.Click += btnDelete_Click;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Tahoma", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label3.Location = new Point(560, 104);
-            label3.Name = "label3";
-            label3.Size = new Size(66, 18);
-            label3.TabIndex = 8;
-            label3.Text = ": جستجو";
+            toolStrip1.BackColor = Color.Silver;
+            toolStrip1.Items.AddRange(new ToolStripItem[] { txtSearch, btnAdd, btnEdit, btnDelete, toolStripLabel2 });
+            toolStrip1.Location = new Point(0, 0);
+            toolStrip1.Name = "toolStrip1";
+            toolStrip1.RightToLeft = RightToLeft.Yes;
+            toolStrip1.Size = new Size(864, 26);
+            toolStrip1.TabIndex = 10;
+            toolStrip1.Text = "toolStrip1";
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(264, 104);
+            txtSearch.Alignment = ToolStripItemAlignment.Right;
+            txtSearch.AutoSize = false;
+            txtSearch.BackColor = SystemColors.Control;
+            txtSearch.Margin = new Padding(7, 0, 1, 0);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(260, 23);
-            txtSearch.TabIndex = 9;
-            txtSearch.TextChanged += txtSearch_TextChanged;
+            txtSearch.Size = new Size(250, 26);
+            txtSearch.Click += toolStripTextBox1_Click;
+            // 
+            // btnAdd
+            // 
+            btnAdd.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnAdd.Image = Properties.Resources.plus;
+            btnAdd.ImageTransparentColor = Color.Magenta;
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(72, 23);
+            btnAdd.Text = "افزودن";
+            btnAdd.Click += toolStripButton1_Click;
+            // 
+            // btnEdit
+            // 
+            btnEdit.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnEdit.Image = Properties.Resources.update;
+            btnEdit.ImageTransparentColor = Color.Magenta;
+            btnEdit.Name = "btnEdit";
+            btnEdit.Size = new Size(76, 23);
+            btnEdit.Text = "ویرایش";
+            btnEdit.Click += toolStripButton2_Click;
+            // 
+            // btnDelete
+            // 
+            btnDelete.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            btnDelete.Image = Properties.Resources.delete;
+            btnDelete.ImageTransparentColor = Color.Magenta;
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(63, 23);
+            btnDelete.Text = "حذف";
+            btnDelete.Click += toolStripButton3_Click;
+            // 
+            // toolStripLabel2
+            // 
+            toolStripLabel2.Alignment = ToolStripItemAlignment.Right;
+            toolStripLabel2.Font = new Font("Tahoma", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            toolStripLabel2.Name = "toolStripLabel2";
+            toolStripLabel2.Size = new Size(71, 23);
+            toolStripLabel2.Text = " جستجو :";
+            // 
+            // CityNamee
+            // 
+            CityNamee.DataPropertyName = "Name";
+            CityNamee.HeaderText = "نام";
+            CityNamee.Name = "CityNamee";
+            // 
+            // AbbrCode
+            // 
+            AbbrCode.DataPropertyName = "AbbrCode";
+            AbbrCode.HeaderText = "کد شهر";
+            AbbrCode.Name = "AbbrCode";
             // 
             // CityForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(633, 303);
-            Controls.Add(txtSearch);
-            Controls.Add(label3);
-            Controls.Add(btnDelete);
-            Controls.Add(btnUpdate);
-            Controls.Add(btnAdd);
-            Controls.Add(label2);
-            Controls.Add(label1);
-            Controls.Add(txtName);
-            Controls.Add(txtCode);
-            Controls.Add(dgvCities);
+            ClientSize = new Size(881, 574);
+            Controls.Add(panel1);
             Name = "CityForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "CityForm";
             Load += CityForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCities).EndInit();
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            toolStrip1.ResumeLayout(false);
+            toolStrip1.PerformLayout();
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -176,10 +208,14 @@
         private TextBox txtName;
         private Label label1;
         private Label label2;
-        private Button btnAdd;
-        private Button btnUpdate;
-        private Button btnDelete;
-        private Label label3;
-        private TextBox txtSearch;
+        private Panel panel1;
+        private ToolStrip toolStrip1;
+        private ToolStripButton btnAdd;
+        private ToolStripButton btnEdit;
+        private ToolStripButton btnDelete;
+        private ToolStripTextBox txtSearch;
+        private ToolStripLabel toolStripLabel2;
+        private DataGridViewTextBoxColumn CityNamee;
+        private DataGridViewTextBoxColumn AbbrCode;
     }
 }

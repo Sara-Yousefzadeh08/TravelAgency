@@ -6,21 +6,34 @@ namespace TravelAgency
 {
     public partial class CityForm : Form
     {
+        private List<City> _allCity = new();
         private readonly TravelContext _context;
         public CityForm(TravelContext context)
         {
             InitializeComponent();
             _context = new TravelContext();
         }
-
-        //public CityForm(TravelContext context)
-        //{
-        //    _context=context;
-        //}
-
-        private void btnAdd_Click(object sender, EventArgs e)
+        public void loadcity()
         {
+            dgvCities.AutoGenerateColumns = false;
+            _allCity = _context.Cities.ToList();
+            dgvCities.DataSource = null;
+            dgvCities.DataSource = _allCity;
+        }
+        private void CityForm_Load(object sender, EventArgs e)
+        {
+            loadcity();
+        }
+        private void dgvCities_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            //if (e.RowIndex < 0)
+            //    return;
 
+            //txtName.Text = dgvCities.Rows[e.RowIndex].Cells["Name"].Value.ToString();
+            //txtCode.Text = dgvCities.Rows[e.RowIndex].Cells["AbbrCode"].Value.ToString();
+        }
+        private void toolStripButton1_Click(object sender, EventArgs e)
+        {
             var name = txtName.Text.Trim();
             var code = txtCode.Text.Trim();
 
@@ -43,16 +56,7 @@ namespace TravelAgency
             txtCode.Clear();
         }
 
-        private void CityForm_Load(object sender, EventArgs e)
-        {
-
-            dgvCities.DataSource = _context.Cities.ToList();
-            dgvCities.Columns["Id"].Visible = false;
-            //dgvCities.Columns["Name"].HeaderText = "نام شهر";
-            //dgvCities.Columns["AbbrCode"].HeaderText = "کد اختصاری";
-        }
-
-        private void btnUpdate_Click(object sender, EventArgs e)
+        private void toolStripButton2_Click(object sender, EventArgs e)
         {
             if (dgvCities.CurrentRow == null)
             {
@@ -75,17 +79,7 @@ namespace TravelAgency
             txtCode.Clear();
             MessageBox.Show("ویرایش انجام شد");
         }
-
-        private void dgvCities_CellClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0)
-                return;
-
-            txtName.Text = dgvCities.Rows[e.RowIndex].Cells["Name"].Value.ToString();
-            txtCode.Text = dgvCities.Rows[e.RowIndex].Cells["AbbrCode"].Value.ToString();
-        }
-
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void toolStripButton3_Click(object sender, EventArgs e)
         {
             if (dgvCities.CurrentRow == null)
             {
@@ -115,17 +109,19 @@ namespace TravelAgency
                 }
             }
         }
-
-        private void txtSearch_TextChanged(object sender, EventArgs e)
+        private void toolStripTextBox1_Click(object sender, EventArgs e)
         {
             string Search = txtSearch.Text.Trim();
-            dgvCities.DataSource = _context.Cities.Include(a => a.Agencies)
-                .Where(a => a.Name.Contains(Search) || a.AbbrCode.Contains(Search)).Select(a => new
-                {
-                    نام_شهر = a.Name,
-                    کد_شهر = a.AbbrCode
-                }).ToList();
-            dgvCities.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            if (string.IsNullOrEmpty(Search))
+            {
+                dgvCities.DataSource = _allCity;
+            }
+            else
+            {
+                dgvCities.DataSource = _allCity.Where(a => a.Name.Contains(Search)
+                                              || a.AbbrCode.Contains(Search)).ToList();
+            }
         }
     }
 }

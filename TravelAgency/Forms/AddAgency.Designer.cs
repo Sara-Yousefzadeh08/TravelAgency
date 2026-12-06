@@ -64,7 +64,7 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(527, 294);
             panel1.TabIndex = 0;
-            panel1.Paint += panel1_Paint;
+       //     panel1.Paint += panel1_Paint;
             // 
             // txtSave
             // 
@@ -93,7 +93,7 @@
             cmbCity.Name = "cmbCity";
             cmbCity.Size = new Size(121, 23);
             cmbCity.TabIndex = 11;
-            cmbCity.SelectedIndexChanged += cmbCity_SelectedIndexChanged;
+          //  cmbCity.SelectedIndexChanged += cmbCity_SelectedIndexChanged;
             // 
             // txtAdrres
             // 
@@ -116,7 +116,7 @@
             txtName.Name = "txtName";
             txtName.Size = new Size(248, 23);
             txtName.TabIndex = 6;
-            txtName.TextChanged += txtName_TextChanged;
+          //  txtName.TextChanged += txtName_TextChanged;
             // 
             // label5
             // 
@@ -167,7 +167,7 @@
             label3.Size = new Size(47, 18);
             label3.TabIndex = 3;
             label3.Text = ": شهر";
-            label3.Click += label3_Click;
+           // label3.Click += label3_Click;
             // 
             // textBox1
             // 

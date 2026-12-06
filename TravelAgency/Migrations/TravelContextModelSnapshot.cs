@@ -149,6 +149,23 @@ namespace TravelAgency.Migrations
                     b.ToTable("SalePersons");
                 });
 
+            modelBuilder.Entity("TravelAgency.Model.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Password")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
+                });
+
             modelBuilder.Entity("TravelAgency.Model.Agency", b =>
                 {
                     b.HasOne("TravelAgency.Model.SalesMan", "AirLineAccountManager")
