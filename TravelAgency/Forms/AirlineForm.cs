@@ -21,19 +21,19 @@ namespace TravelAgency.Forms
         }
         private void LoadAirlines()
         {
-             _allAirline =  _context.AirLines
-                .Include(airLine => airLine.Manager)
-                .Select(airLine=>(dynamic)new
-                {
-                    airLine.Id,
-                    airLine.Name,
-                    airLine.IataCode,
-                    airLine.Tel,
-                    airLine.Manager.FullName,
-                    airLine.IsDomDesc
-                })
-                .ToList();
-             dgvAirLine.DataSource = _allAirline;
+            _allAirline = _context.AirLines
+               .Include(airLine => airLine.Manager)
+               .Select(airLine => (dynamic)new
+               {
+                   airLine.Id,
+                   airLine.Name,
+                   airLine.IataCode,
+                   airLine.Tel,
+                   airLine.Manager.FullName,
+                   airLine.IsDomDesc
+               })
+               .ToList();
+            dgvAirLine.DataSource = _allAirline;
         }
 
         private void toolStripButtonNew_Click(object sender, EventArgs e)
@@ -117,6 +117,11 @@ namespace TravelAgency.Forms
             dgvAirLine.DataSource = _allAirline
                 .Where(a => a.Name.Contains(search) || a.IataCode.Contains(search))
                 .ToList();
+        }
+
+        private void txtSearch_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

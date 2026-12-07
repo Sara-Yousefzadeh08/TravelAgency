@@ -29,6 +29,8 @@
         private void InitializeComponent()
         {
             dgvCities = new DataGridView();
+            CityNamee = new DataGridViewTextBoxColumn();
+            AbbrCode = new DataGridViewTextBoxColumn();
             txtCode = new TextBox();
             txtName = new TextBox();
             label1 = new Label();
@@ -40,8 +42,6 @@
             btnEdit = new ToolStripButton();
             btnDelete = new ToolStripButton();
             toolStripLabel2 = new ToolStripLabel();
-            CityNamee = new DataGridViewTextBoxColumn();
-            AbbrCode = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvCities).BeginInit();
             panel1.SuspendLayout();
             toolStrip1.SuspendLayout();
@@ -63,6 +63,18 @@
             dgvCities.Size = new Size(848, 480);
             dgvCities.TabIndex = 0;
             dgvCities.CellClick += dgvCities_CellClick;
+            // 
+            // CityNamee
+            // 
+            CityNamee.DataPropertyName = "Name";
+            CityNamee.HeaderText = "نام";
+            CityNamee.Name = "CityNamee";
+            // 
+            // AbbrCode
+            // 
+            AbbrCode.DataPropertyName = "AbbrCode";
+            AbbrCode.HeaderText = "کد شهر";
+            AbbrCode.Name = "AbbrCode";
             // 
             // txtCode
             // 
@@ -111,6 +123,7 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(864, 552);
             panel1.TabIndex = 10;
+            panel1.Paint += panel1_Paint;
             // 
             // toolStrip1
             // 
@@ -131,7 +144,7 @@
             txtSearch.Margin = new Padding(7, 0, 1, 0);
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(250, 26);
-            txtSearch.Click += toolStripTextBox1_Click;
+            txtSearch.TextChanged += txtSearch_TextChanged;
             // 
             // btnAdd
             // 
@@ -141,7 +154,7 @@
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(72, 23);
             btnAdd.Text = "افزودن";
-            btnAdd.Click += toolStripButton1_Click;
+            btnAdd.Click += btnAdd_Click;
             // 
             // btnEdit
             // 
@@ -151,7 +164,7 @@
             btnEdit.Name = "btnEdit";
             btnEdit.Size = new Size(76, 23);
             btnEdit.Text = "ویرایش";
-            btnEdit.Click += toolStripButton2_Click;
+            btnEdit.Click += btnEdit_Click;
             // 
             // btnDelete
             // 
@@ -161,7 +174,7 @@
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(63, 23);
             btnDelete.Text = "حذف";
-            btnDelete.Click += toolStripButton3_Click;
+            btnDelete.Click += btnDelete_Click;
             // 
             // toolStripLabel2
             // 
@@ -170,18 +183,6 @@
             toolStripLabel2.Name = "toolStripLabel2";
             toolStripLabel2.Size = new Size(71, 23);
             toolStripLabel2.Text = " جستجو :";
-            // 
-            // CityNamee
-            // 
-            CityNamee.DataPropertyName = "Name";
-            CityNamee.HeaderText = "نام";
-            CityNamee.Name = "CityNamee";
-            // 
-            // AbbrCode
-            // 
-            AbbrCode.DataPropertyName = "AbbrCode";
-            AbbrCode.HeaderText = "کد شهر";
-            AbbrCode.Name = "AbbrCode";
             // 
             // CityForm
             // 

@@ -205,6 +205,7 @@
             dgvSalePerson.RightToLeft = RightToLeft.Yes;
             dgvSalePerson.Size = new Size(624, 192);
             dgvSalePerson.TabIndex = 3;
+            dgvSalePerson.CellContentClick += dgvSalePerson_CellContentClick;
             // 
             // toolStrip1
             // 
@@ -255,7 +256,6 @@
             // 
             // Id
             // 
-            Id.DataPropertyName = "Id";
             Id.HeaderText = "Id";
             Id.Name = "Id";
             // 
@@ -267,7 +267,7 @@
             // 
             // nationalcode
             // 
-            nationalcode.DataPropertyName = "nationalcode";
+            nationalcode.DataPropertyName = "NationalNo";
             nationalcode.HeaderText = "کدملی";
             nationalcode.Name = "nationalcode";
             // 

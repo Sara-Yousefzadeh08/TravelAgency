@@ -121,6 +121,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "افزودن شخص جدید";
             Load += PersonFormAddEdite_Load;
+            Click += btnSave_Click;
             ResumeLayout(false);
             PerformLayout();
         }

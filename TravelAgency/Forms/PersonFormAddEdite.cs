@@ -9,6 +9,7 @@ namespace TravelAgency.Forms
         private Guid? PersonId { get; set; }
 
         private readonly TravelContext _context;
+
         public PersonFormAddEdite()
         {
             InitializeComponent();
@@ -28,6 +29,7 @@ namespace TravelAgency.Forms
                 Close();
                 return;
             }
+
             txtName.Text = person.FirstName;
             txtFamilly.Text = person.LastName;
             txtNationalCode.Text = person.NationalNo;
@@ -36,46 +38,48 @@ namespace TravelAgency.Forms
         private void btnSave_Click(object sender, EventArgs e)
         {
 
-            if (string.IsNullOrWhiteSpace(txtName.Text))
+            try
             {
-                MessageBox.Show("لطفاً نام را وارد کنید.");
-                txtName.Focus();
-                return;
-            }
-
-            if (PersonId == null)
-            {
-
-                var newPerson = new Person
+                if (PersonId == null)
                 {
-                    FirstName = txtName.Text.Trim(),
-                    LastName = txtFamilly.Text.Trim(),
-                    NationalNo = txtNationalCode.Text.Trim()
-                };
+                    var newPerson = new Person
+                    {
+                        Id = Guid.NewGuid(),
+                        FirstName = txtName.Text.Trim(),
+                        LastName = txtFamilly.Text.Trim(),
+                        NationalNo = txtNationalCode.Text.Trim()
+                    };
 
-                _context.Persons.Add(newPerson);
-            }
-            else
-            {
-                var personToEdit = _context.Persons.Find(PersonId.Value);
-
-                if (personToEdit == null)
+                    _context.Persons.Add(newPerson);
+                }
+                else
                 {
-                    MessageBox.Show("شخص پیدا نشد.");
-                    return;
+                    var personToEdit = _context.Persons.Find(PersonId.Value);
+
+                    if (personToEdit == null)
+                    {
+                        MessageBox.Show("شخص پیدا نشد.");
+                        return;
+                    }
+
+                    personToEdit.FirstName = txtName.Text.Trim();
+                    personToEdit.LastName = txtFamilly.Text.Trim();
+                    personToEdit.NationalNo = txtNationalCode.Text.Trim();
                 }
 
-                personToEdit.FirstName = txtName.Text.Trim();
-                personToEdit.LastName = txtFamilly.Text.Trim();
-                personToEdit.NationalNo = txtNationalCode.Text.Trim();
+                int count = _context.SaveChanges();
+
+                MessageBox.Show($"ذخیره انجام شد. تعداد تغییرات: {count}");
+                DialogResult = DialogResult.OK;
+                Close();
             }
-
-            _context.SaveChanges();
-
-            DialogResult = DialogResult.OK;
-            Close();
-
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    ex.GetBaseException().Message,
+                    "خطا هنگام ذخیره"
+                );
+            }
         }
     }
-
 }

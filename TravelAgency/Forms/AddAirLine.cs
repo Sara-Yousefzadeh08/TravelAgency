@@ -42,8 +42,8 @@ namespace TravelAgency.Forms
                 .Where(Saleperson => selectedManagerId == null || Saleperson.Id != selectedManagerId.Value)
                 .Select(Saleperson => new
                 {
-                   Saleperson.FullName,
-                   Saleperson.NationalNo
+                    Saleperson.FullName,
+                    Saleperson.NationalNo
                 }).ToList();
         }
         private void btnAdd_Click(object sender, EventArgs e)
@@ -86,27 +86,22 @@ namespace TravelAgency.Forms
 
         private void button3_Click(object sender, EventArgs e)
         {
-            Guid? selectedManagerId=null;
+            Guid? selectedManagerId = null;
             if (cmbManager.SelectedValue != null && Guid.TryParse(cmbManager.SelectedValue.ToString(), out Guid mId))
             {
                 selectedManagerId = mId;
             }
-            bool isDomestic = !rdiodom.Checked;
 
-
-            if (SelectedAirlineId != Guid.Empty)
+         
+            if (string.IsNullOrWhiteSpace(txtName.Text))
             {
-                var existingAirline = _context.AirLines.Find(SelectedAirlineId);
-                if (existingAirline != null)
-                {
-                    existingAirline.Name = txtName.Text.Trim();
-                    existingAirline.IataCode = txtCode.Text.Trim();
-                    existingAirline.Tel = txtTel.Text.Trim();
-                    existingAirline.ManagerId = selectedManagerId;
-                    existingAirline.IsDom = isDomestic;
-                }
+                MessageBox.Show("لطفاً نام ایرلاین را وارد کنید.", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtName.Focus();
+                return;
             }
-            else
+
+         
+            if (SelectedAirlineId == null) 
             {
                 AirLine newAirline = new AirLine
                 {
@@ -115,11 +110,26 @@ namespace TravelAgency.Forms
                     IataCode = txtCode.Text.Trim(),
                     Tel = txtTel.Text.Trim(),
                     ManagerId = selectedManagerId,
-                    IsDom = rdiodom.Checked
+                    IsDom = rdiodom.Checked 
                 };
+
                 _context.AirLines.Add(newAirline);
             }
+            else
+            {
+                var existingAirline = _context.AirLines.Find(SelectedAirlineId.Value);
 
+                if (existingAirline != null)
+                {
+                    existingAirline.Name = txtName.Text.Trim();
+                    existingAirline.IataCode = txtCode.Text.Trim();
+                    existingAirline.Tel = txtTel.Text.Trim();
+                    existingAirline.ManagerId = selectedManagerId;
+                    existingAirline.IsDom = rdiodom.Checked;
+                }
+            }
+
+        
             _context.SaveChanges();
 
             MessageBox.Show("اطلاعات با موفقیت ذخیره شد.", "ثبت موفق", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -135,6 +145,11 @@ namespace TravelAgency.Forms
             {
                 LoadSalesPersonsToGrid();
             }
+        }
+
+        private void dgvSalePerson_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
         }
     }
 }

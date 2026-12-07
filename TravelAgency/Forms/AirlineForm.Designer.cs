@@ -64,6 +64,7 @@
             // 
             // Id
             // 
+            Id.DataPropertyName = "Id";
             Id.HeaderText = "Id";
             Id.Name = "Id";
             Id.ReadOnly = true;
@@ -181,6 +182,7 @@
             txtSearch.Margin = new Padding(9, 0, 1, 0);
             txtSearch.Name = "txtSearch";
             txtSearch.Size = new Size(250, 28);
+            txtSearch.Click += txtSearch_Click;
             txtSearch.TextChanged += txtSearch_TextChanged;
             // 
             // lblSearch
