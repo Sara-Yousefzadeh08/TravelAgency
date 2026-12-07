@@ -1,4 +1,6 @@
-﻿using TravelAgency.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using TravelAgency.Data;
+using TravelAgency.Model;
 
 namespace TravelAgency.Forms
 {
@@ -8,13 +10,9 @@ namespace TravelAgency.Forms
         public LoginForm()
         {
             InitializeComponent();
-            _Context = new TravelContext();
+            _Context= new TravelContext();
+
             txtPassword.UseSystemPasswordChar = true;
-        }
-
-        private void label1_Click(object sender, EventArgs e)
-        {
-
         }
 
         private void chkPassword_CheckedChanged(object sender, EventArgs e)
@@ -26,27 +24,28 @@ namespace TravelAgency.Forms
         {
             if (string.IsNullOrWhiteSpace(txtName.Text) || string.IsNullOrWhiteSpace(txtPassword.Text))
             {
-                MessageBox.Show(@"نام کاربری و کلمه عبور را وارد کنید.");
+                MessageBox.Show("لطفاً نام کاربری و کلمه عبور را وارد کنید.", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            var user = _Context.Users.FirstOrDefault(u => u.UserName == txtName.Text.Trim()
-                                                          && u.Password == txtPassword.Text.Trim());
-            if (user == null)
+            string username = txtName.Text.Trim();
+            string enteredPassword = txtPassword.Text.Trim();
+
+            var user = _Context.Users
+                .FirstOrDefault(u => u.UserName == username && u.Password == enteredPassword);
+
+            if (user != null)
             {
-                MessageBox.Show(@"نام کاربری یا کلمه عبور اشتباه است.");
-                return;
+                MessageBox.Show("خوش آمدید!", "موفقیت", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                var mainForm = new FormMain();
+                mainForm.ShowDialog();
+                this.Close();
             }
-            MessageBox.Show(@"ورود موفق بود.");
-
-            var mainForm = new FormMain();
-            mainForm.ShowDialog();
-            this.Close();
-        }
-
-        private void LoginForm_Load(object sender, EventArgs e)
-        {
-
+            else
+            {
+                MessageBox.Show("نام کاربری یا کلمه عبور اشتباه است.", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

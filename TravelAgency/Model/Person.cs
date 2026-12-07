@@ -11,7 +11,7 @@ public class Person
     public string? NationalNo { get; set; }
 
     [NotMapped] public string? FullName => FirstName + " " + LastName;
-
+  
 
     #region Relation
 
