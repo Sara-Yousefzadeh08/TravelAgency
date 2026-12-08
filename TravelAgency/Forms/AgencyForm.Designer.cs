@@ -95,9 +95,10 @@
             // toolStripButton3
             // 
             toolStripButton3.Font = new Font("Tahoma", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            toolStripButton3.Image = Properties.Resources.delete;
             toolStripButton3.ImageTransparentColor = Color.Magenta;
             toolStripButton3.Name = "toolStripButton3";
-            toolStripButton3.Size = new Size(47, 23);
+            toolStripButton3.Size = new Size(63, 23);
             toolStripButton3.Text = "حذف";
             toolStripButton3.Click += toolStripButton3_Click;
             // 
@@ -166,7 +167,7 @@
             // 
             // AirlineAccontManager
             // 
-            AirlineAccontManager.DataPropertyName = "AirLineAccontManager";
+            AirlineAccontManager.DataPropertyName = "SalesPerson";
             AirlineAccontManager.HeaderText = "کارشناس فروش";
             AirlineAccontManager.Name = "AirlineAccontManager";
             // 

@@ -4,7 +4,7 @@ using TravelAgency.Model;
 
 namespace TravelAgency.Forms
 {
-    public partial class AgencyForm : Form
+    public partial class AgencyForm : BaseForm
     {
         public Guid? SelectedAgencyId;
         private List<dynamic> _agencyload = new();
@@ -18,23 +18,34 @@ namespace TravelAgency.Forms
         private void loadAgency()
         {
             dgvAgency.AutoGenerateColumns = false;
+            dgvAgency.DataSource = null;
 
             _agencyload = _context.Agencies
+                .Include(a => a.City)
+                .Include(a => a.Manager)
+                .Include(a => a.AirLineAccountManager)
+                .ThenInclude(s => s.Person)
                 .Select(agency => new
                 {
-                   // agency.Id,
+                    agency.Id,
                     agency.Name,
                     agency.Address,
                     agency.Tel,
                     City = agency.City == null ? "" : agency.City.Name,
-                    Manager = agency.Manager == null ? "" : agency.Manager.FullName
+                    Manager = agency.Manager == null ? "" : agency.Manager.FullName,
+                    SalesPerson = agency.AirLineAccountManager == null
+                                  || agency.AirLineAccountManager.Person == null
+                        ? ""
+                        : agency.AirLineAccountManager.Person.FullName
                 })
                 .ToList()
                 .Cast<dynamic>()
                 .ToList();
 
-            dgvAgency.DataSource = null;
             dgvAgency.DataSource = _agencyload;
+
+            if (dgvAgency.Columns["Id"] != null)
+                dgvAgency.Columns["Id"].Visible = false;
         }
         private void AgencyForm_Load(object sender, EventArgs e)
         {
@@ -60,17 +71,20 @@ namespace TravelAgency.Forms
                 return;
             }
 
-            var agencyid = (Guid?)dgvAgency.CurrentRow.Cells["Id"].Value;
-            if ( agencyid == null)
+           
+            var cellValue = dgvAgency.CurrentRow.Cells["Id"]?.Value;
+            if (cellValue == null || !Guid.TryParse(cellValue.ToString(), out Guid agencyid))
             {
-                MessageBox.Show("Test");
+                MessageBox.Show(@"شناسه آژانس در جدول یافت نشد یا معتبر نیست.", @"خطا", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             var editForm = new AddAgency() { SelectedAgencyId = agencyid };
 
             if (editForm.ShowDialog() == DialogResult.OK)
+            {
                 loadAgency();
+            }
         }
         private void toolStripButton3_Click(object sender, EventArgs e)
         {
@@ -78,14 +92,15 @@ namespace TravelAgency.Forms
             {
                 if (dgvAgency.CurrentRow == null)
                 {
-                    MessageBox.Show(@"اول یک آژانس از جدول انتخاب کن.");
+                    MessageBox.Show(@"اول یک آژانس از جدول انتخاب کن.", @"خطا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                var agencyid = (Guid?)dgvAgency.CurrentRow.Cells["Id"].Value;
-                if ( agencyid == null)
+                // خواندن امن Guid
+                var cellValue = dgvAgency.CurrentRow.Cells["Id"]?.Value;
+                if (cellValue == null || !Guid.TryParse(cellValue.ToString(), out Guid agencyid))
                 {
-                    MessageBox.Show(@"Test");
+                    MessageBox.Show(@"شناسه آژانس در جدول یافت نشد یا معتبر نیست.", @"خطا", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
@@ -99,24 +114,25 @@ namespace TravelAgency.Forms
                 if (result != DialogResult.Yes)
                     return;
 
-                var agencies = _context.Agencies.FirstOrDefault(agency=> agency.Id == agencyid);
-                if (agencies == null)
+                var agency = _context.Agencies.FirstOrDefault(a => a.Id == agencyid);
+                if (agency == null)
                 {
-                    MessageBox.Show(@"آژانس پیدا نشد");
+                    MessageBox.Show(@"آژانس پیدا نشد.", @"خطا", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
-                _context.Agencies.Remove(agencies);
+                _context.Agencies.Remove(agency);
                 _context.SaveChanges();
 
                 loadAgency();
 
-                MessageBox.Show(@"آژانس حذف شد");
+                MessageBox.Show(@"آژانس با موفقیت حذف شد.", @"موفق", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            catch (Exception exception)
+            catch (Exception ex)
             {
-                MessageBox.Show(exception.Message);
+                MessageBox.Show(@"خطا در حذف آژانس: " + ex.Message, @"خطا", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
         }
 
         private void txtseearch_TextChanged(object sender, EventArgs e)

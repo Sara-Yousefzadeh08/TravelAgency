@@ -29,12 +29,6 @@
         private void InitializeComponent()
         {
             dgvAirLine = new DataGridView();
-            Id = new DataGridViewTextBoxColumn();
-            AirLineName = new DataGridViewTextBoxColumn();
-            IataCode = new DataGridViewTextBoxColumn();
-            Tel = new DataGridViewTextBoxColumn();
-            Manager = new DataGridViewTextBoxColumn();
-            IsDom = new DataGridViewTextBoxColumn();
             panel2 = new Panel();
             toolStrip1 = new ToolStrip();
             toolStripButton1 = new ToolStripButton();
@@ -44,6 +38,13 @@
             toolStripButton3 = new ToolStripButton();
             txtSearch = new ToolStripTextBox();
             lblSearch = new ToolStripLabel();
+            Id = new DataGridViewTextBoxColumn();
+            AirLineName = new DataGridViewTextBoxColumn();
+            IataCode = new DataGridViewTextBoxColumn();
+            Tel = new DataGridViewTextBoxColumn();
+            Manager = new DataGridViewTextBoxColumn();
+            IsDom = new DataGridViewTextBoxColumn();
+            SalePerson = new DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)dgvAirLine).BeginInit();
             panel2.SuspendLayout();
             toolStrip1.SuspendLayout();
@@ -52,7 +53,7 @@
             // dgvAirLine
             // 
             dgvAirLine.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvAirLine.Columns.AddRange(new DataGridViewColumn[] { Id, AirLineName, IataCode, Tel, Manager, IsDom });
+            dgvAirLine.Columns.AddRange(new DataGridViewColumn[] { Id, AirLineName, IataCode, Tel, Manager, IsDom, SalePerson });
             dgvAirLine.Location = new Point(8, 32);
             dgvAirLine.MultiSelect = false;
             dgvAirLine.Name = "dgvAirLine";
@@ -61,54 +62,6 @@
             dgvAirLine.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvAirLine.Size = new Size(848, 517);
             dgvAirLine.TabIndex = 1;
-            // 
-            // Id
-            // 
-            Id.DataPropertyName = "Id";
-            Id.HeaderText = "Id";
-            Id.Name = "Id";
-            Id.ReadOnly = true;
-            Id.Visible = false;
-            // 
-            // AirLineName
-            // 
-            AirLineName.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            AirLineName.DataPropertyName = "Name";
-            AirLineName.HeaderText = "نام";
-            AirLineName.Name = "AirLineName";
-            AirLineName.ReadOnly = true;
-            // 
-            // IataCode
-            // 
-            IataCode.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            IataCode.DataPropertyName = "IataCode";
-            IataCode.HeaderText = "کد یاتا";
-            IataCode.Name = "IataCode";
-            IataCode.ReadOnly = true;
-            // 
-            // Tel
-            // 
-            Tel.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Tel.DataPropertyName = "Tel";
-            Tel.HeaderText = "تلفن";
-            Tel.Name = "Tel";
-            Tel.ReadOnly = true;
-            // 
-            // Manager
-            // 
-            Manager.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Manager.DataPropertyName = "FullName";
-            Manager.HeaderText = "مدیر";
-            Manager.Name = "Manager";
-            Manager.ReadOnly = true;
-            // 
-            // IsDom
-            // 
-            IsDom.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            IsDom.DataPropertyName = "IsDomDesc";
-            IsDom.HeaderText = "داخلی/خارجی";
-            IsDom.Name = "IsDom";
-            IsDom.ReadOnly = true;
             // 
             // panel2
             // 
@@ -193,6 +146,61 @@
             lblSearch.Size = new Size(52, 25);
             lblSearch.Text = "جستجو: ";
             // 
+            // Id
+            // 
+            Id.DataPropertyName = "Id";
+            Id.HeaderText = "Id";
+            Id.Name = "Id";
+            Id.ReadOnly = true;
+            Id.Visible = false;
+            // 
+            // AirLineName
+            // 
+            AirLineName.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            AirLineName.DataPropertyName = "Name";
+            AirLineName.HeaderText = "نام";
+            AirLineName.Name = "AirLineName";
+            AirLineName.ReadOnly = true;
+            // 
+            // IataCode
+            // 
+            IataCode.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            IataCode.DataPropertyName = "IataCode";
+            IataCode.HeaderText = "کد یاتا";
+            IataCode.Name = "IataCode";
+            IataCode.ReadOnly = true;
+            // 
+            // Tel
+            // 
+            Tel.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Tel.DataPropertyName = "Tel";
+            Tel.HeaderText = "تلفن";
+            Tel.Name = "Tel";
+            Tel.ReadOnly = true;
+            // 
+            // Manager
+            // 
+            Manager.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Manager.DataPropertyName = "FullName";
+            Manager.HeaderText = "مدیر";
+            Manager.Name = "Manager";
+            Manager.ReadOnly = true;
+            // 
+            // IsDom
+            // 
+            IsDom.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            IsDom.DataPropertyName = "IsDomDesc";
+            IsDom.HeaderText = "داخلی/خارجی";
+            IsDom.Name = "IsDom";
+            IsDom.ReadOnly = true;
+            // 
+            // SalePerson
+            // 
+            SalePerson.DataPropertyName = "SalePerson";
+            SalePerson.HeaderText = "کارشناس فروش";
+            SalePerson.Name = "SalePerson";
+            SalePerson.ReadOnly = true;
+            // 
             // AirlineForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -231,5 +239,6 @@
         private DataGridViewTextBoxColumn Tel;
         private DataGridViewTextBoxColumn Manager;
         private DataGridViewTextBoxColumn IsDom;
+        private DataGridViewTextBoxColumn SalePerson;
     }
 }

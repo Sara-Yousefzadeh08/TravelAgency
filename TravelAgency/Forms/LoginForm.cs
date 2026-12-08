@@ -1,16 +1,18 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TravelAgency.Data;
 using TravelAgency.Model;
+using System.Linq;
+
 
 namespace TravelAgency.Forms
 {
-    public partial class LoginForm : Form
+    public partial class LoginForm : BaseForm
     {
         private readonly TravelContext _Context;
         public LoginForm()
         {
             InitializeComponent();
-            _Context= new TravelContext();
+            _Context = new TravelContext();
 
             txtPassword.UseSystemPasswordChar = true;
         }
@@ -22,30 +24,65 @@ namespace TravelAgency.Forms
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtName.Text) || string.IsNullOrWhiteSpace(txtPassword.Text))
+
+            //string newUsername = "نام‌کاربری‌جدید";
+            //string newPassword = "رمز‌عبور‌جدید";
+
+            //string usernameHash = SecurityHelper.HashUsername(newUsername);
+            // string passwordHash = SecurityHelper.HashPassword(txtPassword.Text);
+
+            //MessageBox.Show(
+            //    $"Username Hash:\n{usernameHash}\n\nPassword Hash:\n{passwordHash}",
+            //    "هش‌های کاربر برای ثبت در دیتابیس");
+            string userName = txtName.Text.Trim();
+            string password = txtPassword.Text;
+
+            using var context = new TravelContext();
+
+            string usernameHash = SecurityHelper.HashUsername(userName);
+
+            var users = context.Users.ToList();
+            var user = users
+                .FirstOrDefault(u => u.UserName.Trim() == usernameHash);
+
+            if (user == null)
             {
-                MessageBox.Show("لطفاً نام کاربری و کلمه عبور را وارد کنید.", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("کاربر پیدا نشد؛ مشکل از نام کاربری، هش نام کاربری یا دیتابیس است.");
                 return;
             }
 
-            string username = txtName.Text.Trim();
-            string enteredPassword = txtPassword.Text.Trim();
+            bool passwordIsValid =
+                SecurityHelper.VerifyPassword(password, user.Password);
 
-            var user = _Context.Users
-                .FirstOrDefault(u => u.UserName == username && u.Password == enteredPassword);
+            MessageBox.Show(passwordIsValid
+                ? "رمز درست است."
+                : "کاربر پیدا شد، اما رمز با هش ذخیره‌شده تطبیق ندارد.");
+        }
+        
 
-            if (user != null)
+        private void LoginForm_Load(object sender, EventArgs e)
+        {
+          
+            this.ActiveControl = txtName;
+
+          
+            string defaultUser = "admin";
+            string defaultPass = "ChangeThisPassword123!";
+
+            string hashedAdmin = SecurityHelper.HashUsername(defaultUser);
+            bool exists = _Context.Users.Any(u => u.UserName == hashedAdmin);
+
+            if (!exists)
             {
-                MessageBox.Show("خوش آمدید!", "موفقیت", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                var newUser = new User
+                {
+                    UserName = hashedAdmin,
+                    Password = SecurityHelper.HashPassword(defaultPass)
+                };
+                _Context.Users.Add(newUser);
+                _Context.SaveChanges();
+            }
 
-                var mainForm = new FormMain();
-                mainForm.ShowDialog();
-                this.Close();
-            }
-            else
-            {
-                MessageBox.Show("نام کاربری یا کلمه عبور اشتباه است.", "خطا", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
         }
     }
 }

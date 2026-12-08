@@ -50,7 +50,6 @@
             label1.Size = new Size(151, 25);
             label1.TabIndex = 0;
             label1.Text = "ورود به سیستم";
-         //   label1.Click += label1_Click;
             // 
             // label2
             // 
@@ -77,6 +76,7 @@
             txtName.Name = "txtName";
             txtName.Size = new Size(178, 26);
             txtName.TabIndex = 3;
+          //  txtName.KeyPress += txtName_KeyPress;
             // 
             // panel1
             // 
@@ -143,7 +143,7 @@
             Name = "LoginForm";
             RightToLeft = RightToLeft.Yes;
             Text = "ورود به سیستم";
-         //   Load += LoginForm_Load;
+            Load += LoginForm_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ResumeLayout(false);

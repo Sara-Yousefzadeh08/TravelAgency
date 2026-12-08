@@ -4,7 +4,7 @@ using TravelAgency.Forms;
 
 namespace TravelAgency
 {
-    public partial class FormMain : Form
+    public partial class FormMain : BaseForm
     {
         public FormMain()
         {
@@ -13,7 +13,7 @@ namespace TravelAgency
 
         private void btnCity_Click(object sender, EventArgs e)
         {
-           
+
             var context = new TravelContext();
             var cityForm = new CityForm(context);
             cityForm.ShowDialog();
@@ -29,6 +29,11 @@ namespace TravelAgency
         {
             var airlineForm = new AirlineForm();
             airlineForm.ShowDialog();
+        }
+
+        private void FormMain_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -82,6 +82,9 @@
             txtCode.Name = "txtCode";
             txtCode.Size = new Size(100, 23);
             txtCode.TabIndex = 1;
+            txtCode.Click += txtCode_Click;
+            txtCode.TextChanged += txtCode_TextChanged;
+            txtCode.KeyPress += txtCode_KeyPress;
             // 
             // txtName
             // 
@@ -89,6 +92,7 @@
             txtName.Name = "txtName";
             txtName.Size = new Size(100, 23);
             txtName.TabIndex = 2;
+            txtName.TextChanged += txtName_TextChanged;
             // 
             // label1
             // 

@@ -1,9 +1,10 @@
 ﻿using TravelAgency.Data;
 using TravelAgency.Model;
+using static System.Runtime.CompilerServices.RuntimeHelpers;
 
 namespace TravelAgency.Forms
 {
-    public partial class PersonFormAddEdite : Form
+    public partial class PersonFormAddEdite : BaseForm
     {
         Person person;
         private Guid? PersonId { get; set; }
@@ -37,7 +38,15 @@ namespace TravelAgency.Forms
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            string nationalCode = txtNationalCode.Text.Trim();
 
+            if (nationalCode.Length != 10 ||
+                !nationalCode.All(char.IsDigit))
+            {
+                MessageBox.Show("کد ملی باید دقیقاً ۱۰ رقم باشد.");
+                txtNationalCode.Focus();
+                return;
+            }
             try
             {
                 if (PersonId == null)
@@ -69,7 +78,7 @@ namespace TravelAgency.Forms
 
                 int count = _context.SaveChanges();
 
-                MessageBox.Show($"ذخیره انجام شد. تعداد تغییرات: {count}");
+                MessageBox.Show("ذخیره انجام شد. تعداد تغییرات") ;
                 DialogResult = DialogResult.OK;
                 Close();
             }

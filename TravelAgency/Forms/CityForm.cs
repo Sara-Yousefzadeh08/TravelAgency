@@ -1,10 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TravelAgency.Data;
+using TravelAgency.Forms;
 using TravelAgency.Model;
 
 namespace TravelAgency
 {
-    public partial class CityForm : Form
+    public partial class CityForm : BaseForm
     {
         private List<City> _allCity = new();
         private readonly TravelContext _context;
@@ -56,10 +57,53 @@ namespace TravelAgency
         {
             var name = txtName.Text.Trim();
             var code = txtCode.Text.Trim();
+            if (string.IsNullOrWhiteSpace(code))
+            {
+                MessageBox.Show("کد شهر را وارد کنید.");
+                return;
+            }
+
+            bool nameIsValid =
+                !string.IsNullOrWhiteSpace(name) &&
+                name.All(c => char.IsLetter(c) || c == ' ');
+
+            bool codeIsValid =
+                code.Length == 3 &&
+                code.All(char.IsDigit);
+
+
+            if (!nameIsValid && !codeIsValid)
+            {
+                MessageBox.Show(
+                    "نام شهر فقط باید شامل حروف و فاصله باشد.\n" +
+                    "کد شهر باید دقیقاً ۳ رقم باشد.");
+                return;
+            }
+
+
+            if (!nameIsValid)
+            {
+                MessageBox.Show("نام شهر فقط باید شامل حروف و فاصله باشد.");
+                return;
+            }
+
+
+            if (!codeIsValid)
+            {
+                MessageBox.Show("کد شهر باید دقیقاً ۳ رقم باشد.");
+                return;
+            }
+
 
             if (string.IsNullOrWhiteSpace(name))
             {
                 MessageBox.Show("لطفا نام شهر را وارد کنید", "خطا", MessageBoxButtons.OK);
+                return;
+            }
+            if (txtCode.Text.Length != 3 ||
+                !txtCode.Text.All(char.IsDigit))
+            {
+                MessageBox.Show("کد شهر باید دقیقاً ۳ رقم باشد.");
                 return;
             }
 
@@ -137,5 +181,26 @@ namespace TravelAgency
         {
 
         }
+
+        private void txtCode_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtCode_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtCode_KeyPress(object sender, KeyPressEventArgs e)
+        {
+
+        }
+
+        private void txtName_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
+

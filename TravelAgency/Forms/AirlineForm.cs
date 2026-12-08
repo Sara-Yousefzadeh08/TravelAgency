@@ -4,7 +4,7 @@ using TravelAgency.Model;
 
 namespace TravelAgency.Forms
 {
-    public partial class AirlineForm : Form
+    public partial class AirlineForm : BaseForm
     {
         private readonly TravelContext _context;
         private List<dynamic> _allAirline = new();
@@ -30,7 +30,8 @@ namespace TravelAgency.Forms
                    airLine.IataCode,
                    airLine.Tel,
                    airLine.Manager.FullName,
-                   airLine.IsDomDesc
+                   airLine.IsDomDesc,
+                   airLine.SalePersons
                })
                .ToList();
             dgvAirLine.DataSource = _allAirline;
@@ -52,7 +53,7 @@ namespace TravelAgency.Forms
             }
 
             var airlineId = (Guid?)dgvAirLine.CurrentRow.Cells["Id"].Value;
-            if (airlineId == Guid.Empty || airlineId == null)
+            if ( airlineId == null)
             {
                 MessageBox.Show("Test");
                 return;
