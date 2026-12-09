@@ -29,7 +29,7 @@ namespace TravelAgency.Forms
             //string newPassword = "رمز‌عبور‌جدید";
 
             //string usernameHash = SecurityHelper.HashUsername(newUsername);
-            // string passwordHash = SecurityHelper.HashPassword(txtPassword.Text);
+            //string passwordHash = SecurityHelper.HashPassword(txtPassword.Text);
 
             //MessageBox.Show(
             //    $"Username Hash:\n{usernameHash}\n\nPassword Hash:\n{passwordHash}",
@@ -56,9 +56,14 @@ namespace TravelAgency.Forms
 
             MessageBox.Show(passwordIsValid
                 ? "رمز درست است."
-                : "کاربر پیدا شد، اما رمز با هش ذخیره‌شده تطبیق ندارد.");
+                : "کاربر پیدا شد.");
+
+            FormMain form = new FormMain();
+            form.ShowDialog();
+            this.Hide();
+
         }
-        
+
 
         private void LoginForm_Load(object sender, EventArgs e)
         {

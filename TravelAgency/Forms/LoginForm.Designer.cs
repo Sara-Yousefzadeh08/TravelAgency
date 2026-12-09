@@ -76,7 +76,6 @@
             txtName.Name = "txtName";
             txtName.Size = new Size(178, 26);
             txtName.TabIndex = 3;
-          //  txtName.KeyPress += txtName_KeyPress;
             // 
             // panel1
             // 
@@ -86,7 +85,7 @@
             panel1.Location = new Point(0, 0);
             panel1.Margin = new Padding(3, 4, 3, 4);
             panel1.Name = "panel1";
-            panel1.Size = new Size(473, 58);
+            panel1.Size = new Size(492, 58);
             panel1.TabIndex = 4;
             // 
             // label3
@@ -130,7 +129,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 18F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(473, 233);
+            ClientSize = new Size(492, 233);
             Controls.Add(btnLogin);
             Controls.Add(chkPassword);
             Controls.Add(label3);
